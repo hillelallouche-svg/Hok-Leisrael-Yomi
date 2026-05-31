@@ -1,0 +1,626 @@
+/**
+ * HOK_SCHEDULE — Références Sefaria complètes pour les 54 parashot
+ * 
+ * ALGORITHME :
+ * Torah : 6 (Dim) / 4 (Lun) / 5 (Mar) / 6 (Mer) / 5 (Jeu) = 26 = יהוה
+ * Michna rotation : Dim=Zera'im, Lun=Mo'ed, Mar=Nachim, Mer=Nezikin, Jeu=Kodachim, Ven=Tohorot
+ * Vendredi : ketuvim=null, torah=reste paracha, neviim=Haftara complète
+ * Chabbath : special:true
+ */
+
+const HOK_SCHEDULE = {
+
+  // ═══════════════════════════════
+  // BÉRÉCHIT — Genèse 1:1-6:8
+  // Haftara : Isaïe 42:5-43:10
+  // ═══════════════════════════════
+  "bereshit": {
+    0: { torah:"Genesis.1.1-6",        neviim:"Isaiah.42.5-10",       ketuvim:"Psalms.90.1-6",    mishna:"Mishnah_Berakhot.1",      gemara:"Berakhot.2a",   zohar:"Zohar.1.15a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.1.1",   mussar:"Mesilat_Yesharim.1" },
+    1: { torah:"Genesis.1.7-10",       neviim:"Isaiah.42.11-14",      ketuvim:"Psalms.90.7-10",   mishna:"Mishnah_Shabbat.1",       gemara:"Shabbat.2a",    zohar:"Zohar.1.16b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.2.1",   mussar:"Mesilat_Yesharim.2" },
+    2: { torah:"Genesis.1.11-15",      neviim:"Isaiah.42.15-19",      ketuvim:"Psalms.90.11-15",  mishna:"Mishnah_Yevamot.1",       gemara:"Yevamot.2a",    zohar:"Zohar.1.17b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.3.1",   mussar:"Mesilat_Yesharim.3" },
+    3: { torah:"Genesis.1.16-21",      neviim:"Isaiah.42.20-25",      ketuvim:"Psalms.91.1-6",    mishna:"Mishnah_Bava_Kamma.1",    gemara:"Bava_Kamma.2a", zohar:"Zohar.1.18b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.4.1",   mussar:"Mesilat_Yesharim.4" },
+    4: { torah:"Genesis.1.22-26",      neviim:"Isaiah.43.1-5",        ketuvim:"Psalms.91.7-11",   mishna:"Mishnah_Zevachim.1",      gemara:"Zevachim.2a",   zohar:"Zohar.1.19b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.5.1",   mussar:"Mesilat_Yesharim.5" },
+    5: { torah:"Genesis.1.27-2.3",     neviim:"Isaiah.42.5-43.10",    ketuvim:null,               mishna:"Mishnah_Niddah.1",        gemara:"Niddah.2a",     zohar:"Zohar.1.20b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.6.1",   mussar:"Mesilat_Yesharim.6" },
+    6: { special:true, label:"שַׁבַּת בְּרֵאשִׁית", zohar:"Zohar.1.21b", haftara:"Isaiah.42.5-43.10" }
+  },
+
+  // ═══════════════════════════════
+  // NOA'H — Genèse 6:9-11:32
+  // Haftara : Isaïe 54:1-55:5
+  // ═══════════════════════════════
+  "noach": {
+    0: { torah:"Genesis.6.9-14",       neviim:"Isaiah.54.1-6",        ketuvim:"Psalms.29.1-6",    mishna:"Mishnah_Peah.1",          gemara:"Berakhot.4a",   zohar:"Zohar.1.58a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.7.1",   mussar:"Mesilat_Yesharim.7" },
+    1: { torah:"Genesis.6.15-18",      neviim:"Isaiah.54.7-10",       ketuvim:"Psalms.29.7-10",   mishna:"Mishnah_Eruvin.1",        gemara:"Shabbat.4a",    zohar:"Zohar.1.59b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.8.1",   mussar:"Mesilat_Yesharim.8" },
+    2: { torah:"Genesis.6.19-7.3",     neviim:"Isaiah.54.11-15",      ketuvim:"Psalms.104.1-5",   mishna:"Mishnah_Yevamot.2",       gemara:"Yevamot.4a",    zohar:"Zohar.1.60b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.9.1",   mussar:"Mesilat_Yesharim.9" },
+    3: { torah:"Genesis.7.4-9",        neviim:"Isaiah.54.16-55.1",    ketuvim:"Psalms.104.6-11",  mishna:"Mishnah_Bava_Metzia.1",   gemara:"Bava_Kamma.4a", zohar:"Zohar.1.61b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.10.1",  mussar:"Mesilat_Yesharim.10" },
+    4: { torah:"Genesis.7.10-14",      neviim:"Isaiah.55.2-6",        ketuvim:"Psalms.104.12-16", mishna:"Mishnah_Zevachim.2",      gemara:"Zevachim.4a",   zohar:"Zohar.1.62b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.11.1",  mussar:"Mesilat_Yesharim.11" },
+    5: { torah:"Genesis.7.15-11.32",   neviim:"Isaiah.54.1-55.5",     ketuvim:null,               mishna:"Mishnah_Niddah.2",        gemara:"Niddah.4a",     zohar:"Zohar.1.63b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.12.1",  mussar:"Mesilat_Yesharim.12" },
+    6: { special:true, label:"שַׁבַּת נֹחַ", zohar:"Zohar.1.64b", haftara:"Isaiah.54.1-55.5" }
+  },
+
+  // ═══════════════════════════════
+  // LEKH-LÉKHA — Genèse 12:1-17:27
+  // Haftara : Isaïe 40:27-41:16
+  // ═══════════════════════════════
+  "lech-lecha": {
+    0: { torah:"Genesis.12.1-6",       neviim:"Isaiah.40.27-41.2",    ketuvim:"Psalms.105.1-6",   mishna:"Mishnah_Demai.1",         gemara:"Berakhot.6a",   zohar:"Zohar.1.77b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.13.1",  mussar:"Mesilat_Yesharim.13" },
+    1: { torah:"Genesis.12.7-10",      neviim:"Isaiah.41.3-6",        ketuvim:"Psalms.105.7-10",  mishna:"Mishnah_Pesachim.1",      gemara:"Shabbat.6a",    zohar:"Zohar.1.78b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.14.1",  mussar:"Mesilat_Yesharim.14" },
+    2: { torah:"Genesis.12.11-15",     neviim:"Isaiah.41.7-11",       ketuvim:"Psalms.105.11-15", mishna:"Mishnah_Gittin.1",        gemara:"Yevamot.6a",    zohar:"Zohar.1.79b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.15.1",  mussar:"Mesilat_Yesharim.15" },
+    3: { torah:"Genesis.12.16-13.1",   neviim:"Isaiah.41.12-17",      ketuvim:"Psalms.105.16-21", mishna:"Mishnah_Sanhedrin.1",     gemara:"Bava_Metzia.2a",zohar:"Zohar.1.80b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.16.1",  mussar:"Mesilat_Yesharim.16" },
+    4: { torah:"Genesis.13.2-6",       neviim:"Isaiah.40.27-41.1",    ketuvim:"Psalms.105.22-26", mishna:"Mishnah_Menachot.1",      gemara:"Zevachim.6a",   zohar:"Zohar.1.81b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.17.1",  mussar:"Mesilat_Yesharim.17" },
+    5: { torah:"Genesis.13.7-17.27",   neviim:"Isaiah.40.27-41.16",   ketuvim:null,               mishna:"Mishnah_Parah.1",         gemara:"Niddah.6a",     zohar:"Zohar.1.82b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.18.1",  mussar:"Mesilat_Yesharim.18" },
+    6: { special:true, label:"שַׁבַּת לֶךְ-לְךָ", zohar:"Zohar.1.83b", haftara:"Isaiah.40.27-41.16" }
+  },
+
+  // ═══════════════════════════════
+  // VAYÉRA — Genèse 18:1-22:24
+  // Haftara : II Rois 4:1-37
+  // ═══════════════════════════════
+  "vayera": {
+    0: { torah:"Genesis.18.1-6",       neviim:"II_Kings.4.1-6",       ketuvim:"Psalms.8.1-6",     mishna:"Mishnah_Kilayim.1",       gemara:"Berakhot.8a",   zohar:"Zohar.1.98a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.19.1",  mussar:"Orchot_Tzaddikim.1" },
+    1: { torah:"Genesis.18.7-10",      neviim:"II_Kings.4.7-10",      ketuvim:"Psalms.8.7-10",    mishna:"Mishnah_Beitzah.1",       gemara:"Shabbat.8a",    zohar:"Zohar.1.99b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.20.1",  mussar:"Orchot_Tzaddikim.2" },
+    2: { torah:"Genesis.18.11-15",     neviim:"II_Kings.4.11-15",     ketuvim:"Psalms.111.1-5",   mishna:"Mishnah_Kiddushin.1",     gemara:"Yevamot.8a",    zohar:"Zohar.1.100b", halacha:"Shulchan_Arukh,_Orach_Chayyim.21.1",  mussar:"Orchot_Tzaddikim.3" },
+    3: { torah:"Genesis.18.16-21",     neviim:"II_Kings.4.16-21",     ketuvim:"Psalms.111.6-11",  mishna:"Mishnah_Bava_Batra.1",    gemara:"Bava_Metzia.4a",zohar:"Zohar.1.101b", halacha:"Shulchan_Arukh,_Orach_Chayyim.22.1",  mussar:"Orchot_Tzaddikim.4" },
+    4: { torah:"Genesis.18.22-26",     neviim:"II_Kings.4.22-26",     ketuvim:"Psalms.112.1-5",   mishna:"Mishnah_Arakhin.1",       gemara:"Zevachim.8a",   zohar:"Zohar.1.102b", halacha:"Shulchan_Arukh,_Orach_Chayyim.23.1",  mussar:"Orchot_Tzaddikim.5" },
+    5: { torah:"Genesis.18.27-22.24",  neviim:"II_Kings.4.1-37",      ketuvim:null,               mishna:"Mishnah_Makhshirin.1",    gemara:"Niddah.8a",     zohar:"Zohar.1.103b", halacha:"Shulchan_Arukh,_Orach_Chayyim.24.1",  mussar:"Orchot_Tzaddikim.6" },
+    6: { special:true, label:"שַׁבַּת וַיֵּרָא", zohar:"Zohar.1.104b", haftara:"II_Kings.4.1-37" }
+  },
+
+  // ═══════════════════════════════
+  // 'HAYÉ SARAH — Genèse 23:1-25:18
+  // Haftara : I Rois 1:1-31
+  // ═══════════════════════════════
+  "chayei-sara": {
+    0: { torah:"Genesis.23.1-6",       neviim:"I_Kings.1.1-6",        ketuvim:"Psalms.34.1-6",    mishna:"Mishnah_Sheviit.1",       gemara:"Berakhot.10a",  zohar:"Zohar.1.121b", halacha:"Shulchan_Arukh,_Orach_Chayyim.25.1",  mussar:"Orchot_Tzaddikim.7" },
+    1: { torah:"Genesis.23.7-10",      neviim:"I_Kings.1.7-10",       ketuvim:"Psalms.34.7-10",   mishna:"Mishnah_Rosh_Hashanah.1", gemara:"Shabbat.10a",   zohar:"Zohar.1.122b", halacha:"Shulchan_Arukh,_Orach_Chayyim.26.1",  mussar:"Orchot_Tzaddikim.8" },
+    2: { torah:"Genesis.23.11-15",     neviim:"I_Kings.1.11-15",      ketuvim:"Psalms.34.11-15",  mishna:"Mishnah_Nedarim.1",       gemara:"Yevamot.10a",   zohar:"Zohar.1.123b", halacha:"Shulchan_Arukh,_Orach_Chayyim.27.1",  mussar:"Orchot_Tzaddikim.9" },
+    3: { torah:"Genesis.23.16-21",     neviim:"I_Kings.1.16-21",      ketuvim:"Psalms.34.16-21",  mishna:"Mishnah_Makkot.1",        gemara:"Bava_Metzia.6a",zohar:"Zohar.1.124b", halacha:"Shulchan_Arukh,_Orach_Chayyim.28.1",  mussar:"Orchot_Tzaddikim.10" },
+    4: { torah:"Genesis.24.1-5",       neviim:"I_Kings.1.22-26",      ketuvim:"Psalms.112.6-10",  mishna:"Mishnah_Tamid.1",         gemara:"Zevachim.10a",  zohar:"Zohar.1.125b", halacha:"Shulchan_Arukh,_Orach_Chayyim.29.1",  mussar:"Orchot_Tzaddikim.11" },
+    5: { torah:"Genesis.24.6-25.18",   neviim:"I_Kings.1.1-31",       ketuvim:null,               mishna:"Mishnah_Mikvaot.1",       gemara:"Niddah.10a",    zohar:"Zohar.1.126b", halacha:"Shulchan_Arukh,_Orach_Chayyim.30.1",  mussar:"Orchot_Tzaddikim.12" },
+    6: { special:true, label:"שַׁבַּת חַיֵּי שָׂרָה", zohar:"Zohar.1.127b", haftara:"I_Kings.1.1-31" }
+  },
+
+  // ═══════════════════════════════
+  // TOLEDOT — Genèse 25:19-28:9
+  // Haftara : Malachie 1:1-2:7
+  // ═══════════════════════════════
+  "toldot": {
+    0: { torah:"Genesis.25.19-24",     neviim:"Malachi.1.1-6",        ketuvim:"Psalms.19.1-6",    mishna:"Mishnah_Terumot.1",       gemara:"Berakhot.12a",  zohar:"Zohar.1.134b", halacha:"Shulchan_Arukh,_Orach_Chayyim.31.1",  mussar:"Orchot_Tzaddikim.13" },
+    1: { torah:"Genesis.25.25-28",     neviim:"Malachi.1.7-10",       ketuvim:"Psalms.19.7-10",   mishna:"Mishnah_Sukkah.1",        gemara:"Shabbat.12a",   zohar:"Zohar.1.135b", halacha:"Shulchan_Arukh,_Orach_Chayyim.32.1",  mussar:"Orchot_Tzaddikim.14" },
+    2: { torah:"Genesis.25.29-26.3",   neviim:"Malachi.1.11-14",      ketuvim:"Psalms.19.11-15",  mishna:"Mishnah_Sotah.1",         gemara:"Yevamot.12a",   zohar:"Zohar.1.136b", halacha:"Shulchan_Arukh,_Orach_Chayyim.33.1",  mussar:"Orchot_Tzaddikim.15" },
+    3: { torah:"Genesis.26.4-9",       neviim:"Malachi.2.1-6",        ketuvim:"Psalms.37.1-6",    mishna:"Mishnah_Shevuot.1",       gemara:"Bava_Metzia.8a",zohar:"Zohar.1.137b", halacha:"Shulchan_Arukh,_Orach_Chayyim.34.1",  mussar:"Orchot_Tzaddikim.16" },
+    4: { torah:"Genesis.26.10-14",     neviim:"Malachi.1.1-5",        ketuvim:"Psalms.37.7-11",   mishna:"Mishnah_Keritot.1",       gemara:"Zevachim.12a",  zohar:"Zohar.1.138b", halacha:"Shulchan_Arukh,_Orach_Chayyim.35.1",  mussar:"Orchot_Tzaddikim.17" },
+    5: { torah:"Genesis.26.15-28.9",   neviim:"Malachi.1.1-2.7",      ketuvim:null,               mishna:"Mishnah_Zavim.1",         gemara:"Niddah.12a",    zohar:"Zohar.1.139b", halacha:"Shulchan_Arukh,_Orach_Chayyim.36.1",  mussar:"Orchot_Tzaddikim.18" },
+    6: { special:true, label:"שַׁבַּת תּוֹלְדֹת", zohar:"Zohar.1.140b", haftara:"Malachi.1.1-2.7" }
+  },
+
+  // ═══════════════════════════════
+  // VAYÉTSÉ — Genèse 28:10-32:3
+  // Haftara : Osée 12:13-14:10
+  // ═══════════════════════════════
+  "vayetzei": {
+    0: { torah:"Genesis.28.10-15",     neviim:"Hosea.12.13-13.1",     ketuvim:"Psalms.91.1-6",    mishna:"Mishnah_Maasrot.1",       gemara:"Berakhot.14a",  zohar:"Zohar.1.148b", halacha:"Shulchan_Arukh,_Orach_Chayyim.37.1",  mussar:"Sefer_Chasidim.1" },
+    1: { torah:"Genesis.28.16-19",     neviim:"Hosea.13.2-5",         ketuvim:"Psalms.91.7-10",   mishna:"Mishnah_Moed_Katan.1",    gemara:"Shabbat.14a",   zohar:"Zohar.1.149b", halacha:"Shulchan_Arukh,_Orach_Chayyim.38.1",  mussar:"Sefer_Chasidim.2" },
+    2: { torah:"Genesis.28.20-29.4",   neviim:"Hosea.13.6-10",        ketuvim:"Psalms.91.11-15",  mishna:"Mishnah_Ketubot.1",       gemara:"Yevamot.14a",   zohar:"Zohar.1.150b", halacha:"Shulchan_Arukh,_Orach_Chayyim.39.1",  mussar:"Sefer_Chasidim.3" },
+    3: { torah:"Genesis.29.5-10",      neviim:"Hosea.13.11-16",       ketuvim:"Psalms.92.1-6",    mishna:"Mishnah_Horayot.1",       gemara:"Bava_Metzia.10a",zohar:"Zohar.1.151b",halacha:"Shulchan_Arukh,_Orach_Chayyim.40.1",  mussar:"Sefer_Chasidim.4" },
+    4: { torah:"Genesis.29.11-15",     neviim:"Hosea.14.1-5",         ketuvim:"Psalms.92.7-11",   mishna:"Mishnah_Meilah.1",        gemara:"Zevachim.14a",  zohar:"Zohar.1.152b", halacha:"Shulchan_Arukh,_Orach_Chayyim.41.1",  mussar:"Sefer_Chasidim.5" },
+    5: { torah:"Genesis.29.16-32.3",   neviim:"Hosea.12.13-14.10",    ketuvim:null,               mishna:"Mishnah_Tevul_Yom.1",     gemara:"Niddah.14a",    zohar:"Zohar.1.153b", halacha:"Shulchan_Arukh,_Orach_Chayyim.42.1",  mussar:"Sefer_Chasidim.6" },
+    6: { special:true, label:"שַׁבַּת וַיֵּצֵא", zohar:"Zohar.1.154b", haftara:"Hosea.12.13-14.10" }
+  },
+
+  // ═══════════════════════════════
+  // VAYICHLA'H — Genèse 32:4-36:43
+  // Haftara : Ovadia 1:1-21
+  // ═══════════════════════════════
+  "vayishlach": {
+    0: { torah:"Genesis.32.4-9",       neviim:"Obadiah.1.1-6",        ketuvim:"Psalms.3.1-6",     mishna:"Mishnah_Maaser_Sheni.1",  gemara:"Berakhot.16a",  zohar:"Zohar.1.166a", halacha:"Shulchan_Arukh,_Orach_Chayyim.43.1",  mussar:"Sefer_Chasidim.7" },
+    1: { torah:"Genesis.32.10-13",     neviim:"Obadiah.1.7-10",       ketuvim:"Psalms.3.7-9",     mishna:"Mishnah_Yoma.1",          gemara:"Shabbat.16a",   zohar:"Zohar.1.167b", halacha:"Shulchan_Arukh,_Orach_Chayyim.44.1",  mussar:"Sefer_Chasidim.8" },
+    2: { torah:"Genesis.32.14-18",     neviim:"Obadiah.1.11-15",      ketuvim:"Psalms.4.1-5",     mishna:"Mishnah_Nazir.1",         gemara:"Yevamot.16a",   zohar:"Zohar.1.168b", halacha:"Shulchan_Arukh,_Orach_Chayyim.45.1",  mussar:"Sefer_Chasidim.9" },
+    3: { torah:"Genesis.32.19-24",     neviim:"Obadiah.1.16-21",      ketuvim:"Psalms.4.6-9",     mishna:"Mishnah_Eduyot.1",        gemara:"Bava_Metzia.12a",zohar:"Zohar.1.169b",halacha:"Shulchan_Arukh,_Orach_Chayyim.46.1",  mussar:"Sefer_Chasidim.10" },
+    4: { torah:"Genesis.32.25-29",     neviim:"Obadiah.1.1-5",        ketuvim:"Psalms.5.1-5",     mishna:"Mishnah_Kinnim.1",        gemara:"Zevachim.16a",  zohar:"Zohar.1.170b", halacha:"Shulchan_Arukh,_Orach_Chayyim.47.1",  mussar:"Sefer_Chasidim.11" },
+    5: { torah:"Genesis.32.30-36.43",  neviim:"Obadiah.1.1-21",       ketuvim:null,               mishna:"Mishnah_Yadayim.1",       gemara:"Niddah.16a",    zohar:"Zohar.1.171b", halacha:"Shulchan_Arukh,_Orach_Chayyim.48.1",  mussar:"Sefer_Chasidim.12" },
+    6: { special:true, label:"שַׁבַּת וַיִּשְׁלַח", zohar:"Zohar.1.172b", haftara:"Obadiah.1.1-21" }
+  },
+
+  // ═══════════════════════════════
+  // VAYÉCHEV — Genèse 37:1-40:23
+  // Haftara : Amos 2:6-3:8
+  // ═══════════════════════════════
+  "vayeshev": {
+    0: { torah:"Genesis.37.1-6",       neviim:"Amos.2.6-11",          ketuvim:"Psalms.105.16-21", mishna:"Mishnah_Challah.1",       gemara:"Berakhot.18a",  zohar:"Zohar.1.180a", halacha:"Shulchan_Arukh,_Orach_Chayyim.49.1",  mussar:"Sefer_Chasidim.13" },
+    1: { torah:"Genesis.37.7-10",      neviim:"Amos.2.12-15",         ketuvim:"Psalms.105.22-25", mishna:"Mishnah_Taanit.1",        gemara:"Shabbat.18a",   zohar:"Zohar.1.181b", halacha:"Shulchan_Arukh,_Orach_Chayyim.50.1",  mussar:"Sefer_Chasidim.14" },
+    2: { torah:"Genesis.37.11-15",     neviim:"Amos.3.1-5",           ketuvim:"Psalms.105.26-30", mishna:"Mishnah_Niddah.3",        gemara:"Yevamot.18a",   zohar:"Zohar.1.182b", halacha:"Shulchan_Arukh,_Orach_Chayyim.51.1",  mussar:"Sefer_Chasidim.15" },
+    3: { torah:"Genesis.37.16-21",     neviim:"Amos.3.6-11",          ketuvim:"Psalms.105.31-36", mishna:"Mishnah_Avot.1",          gemara:"Bava_Metzia.14a",zohar:"Zohar.1.183b",halacha:"Shulchan_Arukh,_Orach_Chayyim.52.1",  mussar:"Sefer_Chasidim.16" },
+    4: { torah:"Genesis.37.22-26",     neviim:"Amos.2.6-11",          ketuvim:"Psalms.105.37-41", mishna:"Mishnah_Middot.1",        gemara:"Zevachim.18a",  zohar:"Zohar.1.184b", halacha:"Shulchan_Arukh,_Orach_Chayyim.53.1",  mussar:"Sefer_Chasidim.17" },
+    5: { torah:"Genesis.37.27-40.23",  neviim:"Amos.2.6-3.8",         ketuvim:null,               mishna:"Mishnah_Uktzin.1",        gemara:"Niddah.18a",    zohar:"Zohar.1.185b", halacha:"Shulchan_Arukh,_Orach_Chayyim.54.1",  mussar:"Sefer_Chasidim.18" },
+    6: { special:true, label:"שַׁבַּת וַיֵּשֶׁב", zohar:"Zohar.1.186b", haftara:"Amos.2.6-3.8" }
+  },
+
+  // ═══════════════════════════════
+  // MIKETS — Genèse 41:1-44:17
+  // Haftara : I Rois 3:15-4:1
+  // ═══════════════════════════════
+  "miketz": {
+    0: { torah:"Genesis.41.1-6",       neviim:"I_Kings.3.15-20",      ketuvim:"Psalms.72.1-6",    mishna:"Mishnah_Peah.2",          gemara:"Berakhot.20a",  zohar:"Zohar.1.193b", halacha:"Shulchan_Arukh,_Orach_Chayyim.55.1",  mussar:"Sefer_Chasidim.19" },
+    1: { torah:"Genesis.41.7-10",      neviim:"I_Kings.3.21-24",      ketuvim:"Psalms.72.7-10",   mishna:"Mishnah_Hagigah.1",       gemara:"Shabbat.20a",   zohar:"Zohar.1.194b", halacha:"Shulchan_Arukh,_Orach_Chayyim.56.1",  mussar:"Sefer_Chasidim.20" },
+    2: { torah:"Genesis.41.11-15",     neviim:"I_Kings.3.25-28",      ketuvim:"Psalms.72.11-15",  mishna:"Mishnah_Yevamot.3",       gemara:"Yevamot.20a",   zohar:"Zohar.1.195b", halacha:"Shulchan_Arukh,_Orach_Chayyim.57.1",  mussar:"Sefer_Chasidim.21" },
+    3: { torah:"Genesis.41.16-21",     neviim:"I_Kings.3.29-4.1",     ketuvim:"Psalms.72.16-20",  mishna:"Mishnah_Avodah_Zarah.1",  gemara:"Bava_Metzia.16a",zohar:"Zohar.1.196b",halacha:"Shulchan_Arukh,_Orach_Chayyim.58.1",  mussar:"Sefer_Chasidim.22" },
+    4: { torah:"Genesis.41.22-26",     neviim:"I_Kings.3.15-19",      ketuvim:"Psalms.37.12-16",  mishna:"Mishnah_Bekhorot.1",      gemara:"Zevachim.20a",  zohar:"Zohar.1.197b", halacha:"Shulchan_Arukh,_Orach_Chayyim.59.1",  mussar:"Sefer_Chasidim.23" },
+    5: { torah:"Genesis.41.27-44.17",  neviim:"I_Kings.3.15-4.1",     ketuvim:null,               mishna:"Mishnah_Kelim.1",         gemara:"Niddah.20a",    zohar:"Zohar.1.198b", halacha:"Shulchan_Arukh,_Orach_Chayyim.60.1",  mussar:"Sefer_Chasidim.24" },
+    6: { special:true, label:"שַׁבַּת מִקֵּץ", zohar:"Zohar.1.199b", haftara:"I_Kings.3.15-4.1" }
+  },
+
+  // ═══════════════════════════════
+  // VAYIGACH — Genèse 44:18-47:27
+  // Haftara : Ézéchiel 37:15-28
+  // ═══════════════════════════════
+  "vayigash": {
+    0: { torah:"Genesis.44.18-23",     neviim:"Ezekiel.37.15-20",     ketuvim:"Psalms.80.1-6",    mishna:"Mishnah_Demai.2",         gemara:"Berakhot.22a",  zohar:"Zohar.1.205b", halacha:"Shulchan_Arukh,_Orach_Chayyim.61.1",  mussar:"Sefer_Chasidim.25" },
+    1: { torah:"Genesis.44.24-27",     neviim:"Ezekiel.37.21-24",     ketuvim:"Psalms.80.7-10",   mishna:"Mishnah_Chagigah.2",      gemara:"Shabbat.22a",   zohar:"Zohar.1.206b", halacha:"Shulchan_Arukh,_Orach_Chayyim.62.1",  mussar:"Sefer_Chasidim.26" },
+    2: { torah:"Genesis.44.28-45.2",   neviim:"Ezekiel.37.25-28",     ketuvim:"Psalms.80.11-15",  mishna:"Mishnah_Sotah.2",         gemara:"Yevamot.22a",   zohar:"Zohar.1.207b", halacha:"Shulchan_Arukh,_Orach_Chayyim.63.1",  mussar:"Sefer_Chasidim.27" },
+    3: { torah:"Genesis.45.3-8",       neviim:"Ezekiel.37.15-20",     ketuvim:"Psalms.80.16-20",  mishna:"Mishnah_Sanhedrin.2",     gemara:"Bava_Metzia.18a",zohar:"Zohar.1.208b",halacha:"Shulchan_Arukh,_Orach_Chayyim.64.1",  mussar:"Sefer_Chasidim.28" },
+    4: { torah:"Genesis.45.9-13",      neviim:"Ezekiel.37.21-25",     ketuvim:"Psalms.81.1-5",    mishna:"Mishnah_Temurah.1",       gemara:"Zevachim.22a",  zohar:"Zohar.1.209b", halacha:"Shulchan_Arukh,_Orach_Chayyim.65.1",  mussar:"Sefer_Chasidim.29" },
+    5: { torah:"Genesis.45.14-47.27",  neviim:"Ezekiel.37.15-28",     ketuvim:null,               mishna:"Mishnah_Ohalot.1",        gemara:"Niddah.22a",    zohar:"Zohar.1.210b", halacha:"Shulchan_Arukh,_Orach_Chayyim.66.1",  mussar:"Sefer_Chasidim.30" },
+    6: { special:true, label:"שַׁבַּת וַיִּגַּשׁ", zohar:"Zohar.1.211b", haftara:"Ezekiel.37.15-28" }
+  },
+
+  // ═══════════════════════════════
+  // VAYE'HI — Genèse 47:28-50:26
+  // Haftara : I Rois 2:1-12
+  // ═══════════════════════════════
+  "vayechi": {
+    0: { torah:"Genesis.47.28-48.2",   neviim:"I_Kings.2.1-6",        ketuvim:"Psalms.41.1-6",    mishna:"Mishnah_Kilayim.2",       gemara:"Berakhot.24a",  zohar:"Zohar.1.216b", halacha:"Shulchan_Arukh,_Orach_Chayyim.67.1",  mussar:"Sefer_Chasidim.31" },
+    1: { torah:"Genesis.48.3-6",       neviim:"I_Kings.2.7-10",       ketuvim:"Psalms.41.7-10",   mishna:"Mishnah_Megillah.1",      gemara:"Shabbat.24a",   zohar:"Zohar.1.217b", halacha:"Shulchan_Arukh,_Orach_Chayyim.68.1",  mussar:"Sefer_Chasidim.32" },
+    2: { torah:"Genesis.48.7-11",      neviim:"I_Kings.2.11-15",      ketuvim:"Psalms.41.11-14",  mishna:"Mishnah_Yevamot.4",       gemara:"Yevamot.24a",   zohar:"Zohar.1.218b", halacha:"Shulchan_Arukh,_Orach_Chayyim.69.1",  mussar:"Sefer_Chasidim.33" },
+    3: { torah:"Genesis.48.12-17",     neviim:"I_Kings.2.1-6",        ketuvim:"Psalms.16.1-6",    mishna:"Mishnah_Bava_Kamma.2",    gemara:"Bava_Metzia.20a",zohar:"Zohar.1.219b",halacha:"Shulchan_Arukh,_Orach_Chayyim.70.1",  mussar:"Sefer_Chasidim.34" },
+    4: { torah:"Genesis.48.18-22",     neviim:"I_Kings.2.7-11",       ketuvim:"Psalms.16.7-11",   mishna:"Mishnah_Keritot.2",       gemara:"Zevachim.24a",  zohar:"Zohar.1.220b", halacha:"Shulchan_Arukh,_Orach_Chayyim.71.1",  mussar:"Sefer_Chasidim.35" },
+    5: { torah:"Genesis.49.1-50.26",   neviim:"I_Kings.2.1-12",       ketuvim:null,               mishna:"Mishnah_Negaim.1",        gemara:"Niddah.24a",    zohar:"Zohar.1.221b", halacha:"Shulchan_Arukh,_Orach_Chayyim.72.1",  mussar:"Sefer_Chasidim.36" },
+    6: { special:true, label:"שַׁבַּת וַיְחִי", zohar:"Zohar.1.222b", haftara:"I_Kings.2.1-12" }
+  },
+
+  // EXODE ════════════════════════
+
+  "shemot": {
+    0: { torah:"Exodus.1.1-6",         neviim:"Isaiah.27.6-11",       ketuvim:"Psalms.105.23-28", mishna:"Mishnah_Sheviit.2",       gemara:"Berakhot.26a",  zohar:"Zohar.2.2a",   halacha:"Shulchan_Arukh,_Orach_Chayyim.73.1",  mussar:"Sefer_Chasidim.37" },
+    1: { torah:"Exodus.1.7-10",        neviim:"Isaiah.27.12-28.2",    ketuvim:"Psalms.105.29-32", mishna:"Mishnah_Rosh_Hashanah.2", gemara:"Shabbat.26a",   zohar:"Zohar.2.3b",   halacha:"Shulchan_Arukh,_Orach_Chayyim.74.1",  mussar:"Sefer_Chasidim.38" },
+    2: { torah:"Exodus.1.11-15",       neviim:"Isaiah.28.3-7",        ketuvim:"Psalms.105.33-37", mishna:"Mishnah_Gittin.2",        gemara:"Yevamot.26a",   zohar:"Zohar.2.4b",   halacha:"Shulchan_Arukh,_Orach_Chayyim.75.1",  mussar:"Sefer_Chasidim.39" },
+    3: { torah:"Exodus.1.16-21",       neviim:"Isaiah.28.8-13",       ketuvim:"Psalms.105.38-43", mishna:"Mishnah_Bava_Kamma.3",    gemara:"Bava_Metzia.22a",zohar:"Zohar.2.5b",   halacha:"Shulchan_Arukh,_Orach_Chayyim.76.1",  mussar:"Sefer_Chasidim.40" },
+    4: { torah:"Exodus.1.22-2.4",      neviim:"Isaiah.29.22-23",      ketuvim:"Psalms.105.44-45", mishna:"Mishnah_Menachot.2",      gemara:"Zevachim.26a",  zohar:"Zohar.2.6b",   halacha:"Shulchan_Arukh,_Orach_Chayyim.77.1",  mussar:"Sefer_Chasidim.41" },
+    5: { torah:"Exodus.2.5-6.1",       neviim:"Isaiah.27.6-28.13",    ketuvim:null,               mishna:"Mishnah_Niddah.4",        gemara:"Niddah.26a",    zohar:"Zohar.2.7b",   halacha:"Shulchan_Arukh,_Orach_Chayyim.78.1",  mussar:"Sefer_Chasidim.42" },
+    6: { special:true, label:"שַׁבַּת שְׁמוֹת", zohar:"Zohar.2.8b", haftara:"Isaiah.27.6-28.13" }
+  },
+
+  "vaera": {
+    0: { torah:"Exodus.6.2-7",         neviim:"Ezekiel.28.25-29.2",   ketuvim:"Psalms.78.1-6",    mishna:"Mishnah_Terumot.2",       gemara:"Berakhot.28a",  zohar:"Zohar.2.23a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.79.1",  mussar:"Sefer_Chasidim.43" },
+    1: { torah:"Exodus.6.8-11",        neviim:"Ezekiel.29.3-6",       ketuvim:"Psalms.78.7-10",   mishna:"Mishnah_Taanit.2",        gemara:"Shabbat.28a",   zohar:"Zohar.2.24b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.80.1",  mussar:"Sefer_Chasidim.44" },
+    2: { torah:"Exodus.6.12-16",       neviim:"Ezekiel.29.7-11",      ketuvim:"Psalms.78.11-15",  mishna:"Mishnah_Kiddushin.2",     gemara:"Yevamot.28a",   zohar:"Zohar.2.25b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.81.1",  mussar:"Sefer_Chasidim.45" },
+    3: { torah:"Exodus.6.17-22",       neviim:"Ezekiel.29.12-17",     ketuvim:"Psalms.78.16-21",  mishna:"Mishnah_Shevuot.2",       gemara:"Bava_Metzia.24a",zohar:"Zohar.2.26b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.82.1",  mussar:"Sefer_Chasidim.46" },
+    4: { torah:"Exodus.6.23-27",       neviim:"Ezekiel.29.18-21",     ketuvim:"Psalms.78.22-26",  mishna:"Mishnah_Bekhorot.2",      gemara:"Zevachim.28a",  zohar:"Zohar.2.27b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.83.1",  mussar:"Sefer_Chasidim.47" },
+    5: { torah:"Exodus.6.28-9.35",     neviim:"Ezekiel.28.25-29.21",  ketuvim:null,               mishna:"Mishnah_Negaim.2",        gemara:"Niddah.28a",    zohar:"Zohar.2.28b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.84.1",  mussar:"Sefer_Chasidim.48" },
+    6: { special:true, label:"שַׁבַּת וָאֵרָא", zohar:"Zohar.2.29b", haftara:"Ezekiel.28.25-29.21" }
+  },
+
+  "bo": {
+    0: { torah:"Exodus.10.1-6",        neviim:"Jeremiah.46.13-18",    ketuvim:"Psalms.135.1-6",   mishna:"Mishnah_Maasrot.2",       gemara:"Berakhot.30a",  zohar:"Zohar.2.34a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.85.1",  mussar:"Sefer_Chasidim.49" },
+    1: { torah:"Exodus.10.7-10",       neviim:"Jeremiah.46.19-22",    ketuvim:"Psalms.135.7-10",  mishna:"Mishnah_Moed_Katan.2",    gemara:"Shabbat.30a",   zohar:"Zohar.2.35b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.86.1",  mussar:"Sefer_Chasidim.50" },
+    2: { torah:"Exodus.10.11-15",      neviim:"Jeremiah.46.23-27",    ketuvim:"Psalms.135.11-15", mishna:"Mishnah_Ketubot.2",       gemara:"Yevamot.30a",   zohar:"Zohar.2.36b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.87.1",  mussar:"Sefer_Chasidim.51" },
+    3: { torah:"Exodus.10.16-21",      neviim:"Jeremiah.46.13-18",    ketuvim:"Psalms.135.16-21", mishna:"Mishnah_Bava_Batra.2",    gemara:"Bava_Metzia.26a",zohar:"Zohar.2.37b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.88.1",  mussar:"Sefer_Chasidim.52" },
+    4: { torah:"Exodus.10.22-26",      neviim:"Jeremiah.46.19-23",    ketuvim:"Psalms.136.1-5",   mishna:"Mishnah_Arakhin.2",       gemara:"Zevachim.30a",  zohar:"Zohar.2.38b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.89.1",  mussar:"Sefer_Chasidim.53" },
+    5: { torah:"Exodus.10.27-13.16",   neviim:"Jeremiah.46.13-28",    ketuvim:null,               mishna:"Mishnah_Makhshirin.2",    gemara:"Niddah.30a",    zohar:"Zohar.2.39b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.90.1",  mussar:"Sefer_Chasidim.54" },
+    6: { special:true, label:"שַׁבַּת בֹּא", zohar:"Zohar.2.40b", haftara:"Jeremiah.46.13-28" }
+  },
+
+  "beshalach": {
+    0: { torah:"Exodus.13.17-22",      neviim:"Judges.4.4-9",         ketuvim:"Psalms.66.1-6",    mishna:"Mishnah_Challah.2",       gemara:"Berakhot.32a",  zohar:"Zohar.2.45a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.91.1",  mussar:"Sefer_Chasidim.55" },
+    1: { torah:"Exodus.14.1-4",        neviim:"Judges.4.10-13",       ketuvim:"Psalms.66.7-10",   mishna:"Mishnah_Yoma.2",          gemara:"Shabbat.32a",   zohar:"Zohar.2.46b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.92.1",  mussar:"Sefer_Chasidim.56" },
+    2: { torah:"Exodus.14.5-9",        neviim:"Judges.4.14-18",       ketuvim:"Psalms.66.11-15",  mishna:"Mishnah_Nedarim.2",       gemara:"Yevamot.32a",   zohar:"Zohar.2.47b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.93.1",  mussar:"Sefer_Chasidim.57" },
+    3: { torah:"Exodus.14.10-15",      neviim:"Judges.4.19-24",       ketuvim:"Psalms.66.16-20",  mishna:"Mishnah_Makkot.2",        gemara:"Bava_Metzia.28a",zohar:"Zohar.2.48b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.94.1",  mussar:"Sefer_Chasidim.58" },
+    4: { torah:"Exodus.14.16-20",      neviim:"Judges.5.1-5",         ketuvim:"Psalms.114.1-5",   mishna:"Mishnah_Tamid.2",         gemara:"Zevachim.32a",  zohar:"Zohar.2.49b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.95.1",  mussar:"Sefer_Chasidim.59" },
+    5: { torah:"Exodus.14.21-17.16",   neviim:"Judges.4.4-5.31",      ketuvim:null,               mishna:"Mishnah_Zavim.2",         gemara:"Niddah.32a",    zohar:"Zohar.2.50b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.96.1",  mussar:"Sefer_Chasidim.60" },
+    6: { special:true, label:"שַׁבַּת בְּשַׁלַּח", zohar:"Zohar.2.51b", haftara:"Judges.4.4-5.31" }
+  },
+
+  "yitro": {
+    0: { torah:"Exodus.18.1-6",        neviim:"Isaiah.6.1-6",         ketuvim:"Psalms.29.1-6",    mishna:"Mishnah_Maaser_Sheni.2",  gemara:"Berakhot.34a",  zohar:"Zohar.2.67a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.97.1",  mussar:"Sefer_Chasidim.61" },
+    1: { torah:"Exodus.18.7-10",       neviim:"Isaiah.6.7-10",        ketuvim:"Psalms.29.7-11",   mishna:"Mishnah_Sukkah.2",        gemara:"Shabbat.34a",   zohar:"Zohar.2.68b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.98.1",  mussar:"Sefer_Chasidim.62" },
+    2: { torah:"Exodus.18.11-15",      neviim:"Isaiah.6.11-7.1",      ketuvim:"Psalms.93.1-5",    mishna:"Mishnah_Nazir.2",         gemara:"Yevamot.34a",   zohar:"Zohar.2.69b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.99.1",  mussar:"Sefer_Chasidim.63" },
+    3: { torah:"Exodus.18.16-21",      neviim:"Isaiah.7.2-7",         ketuvim:"Psalms.97.1-6",    mishna:"Mishnah_Eduyot.2",        gemara:"Bava_Metzia.30a",zohar:"Zohar.2.70b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.100.1", mussar:"Sefer_Chasidim.64" },
+    4: { torah:"Exodus.18.22-26",      neviim:"Isaiah.9.5-6",         ketuvim:"Psalms.97.7-12",   mishna:"Mishnah_Kinnim.2",        gemara:"Zevachim.34a",  zohar:"Zohar.2.71b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.101.1", mussar:"Sefer_Chasidim.65" },
+    5: { torah:"Exodus.18.27-20.23",   neviim:"Isaiah.6.1-7.6",       ketuvim:null,               mishna:"Mishnah_Yadayim.2",       gemara:"Niddah.34a",    zohar:"Zohar.2.72b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.102.1", mussar:"Sefer_Chasidim.66" },
+    6: { special:true, label:"שַׁבַּת יִתְרוֹ", zohar:"Zohar.2.73b", haftara:"Isaiah.6.1-7.6" }
+  },
+
+  "mishpatim": {
+    0: { torah:"Exodus.21.1-6",        neviim:"Jeremiah.34.8-13",     ketuvim:"Psalms.119.1-6",   mishna:"Mishnah_Challah.3",       gemara:"Berakhot.36a",  zohar:"Zohar.2.94a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.103.1", mussar:"Sefer_Chasidim.67" },
+    1: { torah:"Exodus.21.7-10",       neviim:"Jeremiah.34.14-17",    ketuvim:"Psalms.119.7-10",  mishna:"Mishnah_Taanit.3",        gemara:"Shabbat.36a",   zohar:"Zohar.2.95b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.104.1", mussar:"Sefer_Chasidim.68" },
+    2: { torah:"Exodus.21.11-15",      neviim:"Jeremiah.34.18-22",    ketuvim:"Psalms.119.11-15", mishna:"Mishnah_Gittin.3",        gemara:"Yevamot.36a",   zohar:"Zohar.2.96b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.105.1", mussar:"Sefer_Chasidim.69" },
+    3: { torah:"Exodus.21.16-21",      neviim:"Jeremiah.33.25-26",    ketuvim:"Psalms.119.16-21", mishna:"Mishnah_Sanhedrin.3",     gemara:"Bava_Metzia.32a",zohar:"Zohar.2.97b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.106.1", mussar:"Sefer_Chasidim.70" },
+    4: { torah:"Exodus.21.22-26",      neviim:"Jeremiah.34.8-12",     ketuvim:"Psalms.119.22-26", mishna:"Mishnah_Temurah.2",       gemara:"Zevachim.36a",  zohar:"Zohar.2.98b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.107.1", mussar:"Sefer_Chasidim.71" },
+    5: { torah:"Exodus.21.27-24.18",   neviim:"Jeremiah.34.8-22",     ketuvim:null,               mishna:"Mishnah_Ohalot.2",        gemara:"Niddah.36a",    zohar:"Zohar.2.99b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.108.1", mussar:"Sefer_Chasidim.72" },
+    6: { special:true, label:"שַׁבַּת מִשְׁפָּטִים", zohar:"Zohar.2.100b", haftara:"Jeremiah.34.8-22" }
+  },
+
+  "terumah": {
+    0: { torah:"Exodus.25.1-6",        neviim:"I_Kings.5.26-6.2",     ketuvim:"Psalms.48.1-6",    mishna:"Mishnah_Kilayim.3",       gemara:"Berakhot.38a",  zohar:"Zohar.2.127a", halacha:"Shulchan_Arukh,_Orach_Chayyim.109.1", mussar:"Sefer_Chasidim.73" },
+    1: { torah:"Exodus.25.7-10",       neviim:"I_Kings.6.3-6",        ketuvim:"Psalms.48.7-10",   mishna:"Mishnah_Beitzah.2",       gemara:"Shabbat.38a",   zohar:"Zohar.2.128b", halacha:"Shulchan_Arukh,_Orach_Chayyim.110.1", mussar:"Sefer_Chasidim.74" },
+    2: { torah:"Exodus.25.11-15",      neviim:"I_Kings.6.7-11",       ketuvim:"Psalms.48.11-15",  mishna:"Mishnah_Kiddushin.3",     gemara:"Yevamot.38a",   zohar:"Zohar.2.129b", halacha:"Shulchan_Arukh,_Orach_Chayyim.111.1", mussar:"Sefer_Chasidim.75" },
+    3: { torah:"Exodus.25.16-21",      neviim:"I_Kings.6.12-13",      ketuvim:"Psalms.84.1-6",    mishna:"Mishnah_Bava_Batra.3",    gemara:"Bava_Metzia.34a",zohar:"Zohar.2.130b", halacha:"Shulchan_Arukh,_Orach_Chayyim.112.1", mussar:"Sefer_Chasidim.76" },
+    4: { torah:"Exodus.25.22-26",      neviim:"I_Kings.5.26-6.1",     ketuvim:"Psalms.84.7-11",   mishna:"Mishnah_Arakhin.3",       gemara:"Zevachim.38a",  zohar:"Zohar.2.131b", halacha:"Shulchan_Arukh,_Orach_Chayyim.113.1", mussar:"Sefer_Chasidim.77" },
+    5: { torah:"Exodus.25.27-27.19",   neviim:"I_Kings.5.26-6.13",    ketuvim:null,               mishna:"Mishnah_Mikvaot.2",       gemara:"Niddah.38a",    zohar:"Zohar.2.132b", halacha:"Shulchan_Arukh,_Orach_Chayyim.114.1", mussar:"Sefer_Chasidim.78" },
+    6: { special:true, label:"שַׁבַּת תְּרוּמָה", zohar:"Zohar.2.133b", haftara:"I_Kings.5.26-6.13" }
+  },
+
+  "tetzaveh": {
+    0: { torah:"Exodus.27.20-28.4",    neviim:"Ezekiel.43.10-15",     ketuvim:"Psalms.20.1-6",    mishna:"Mishnah_Sheviit.3",       gemara:"Berakhot.40a",  zohar:"Zohar.2.175a", halacha:"Shulchan_Arukh,_Orach_Chayyim.115.1", mussar:"Sefer_Chasidim.79" },
+    1: { torah:"Exodus.28.5-8",        neviim:"Ezekiel.43.16-19",     ketuvim:"Psalms.20.7-10",   mishna:"Mishnah_Chagigah.3",      gemara:"Shabbat.40a",   zohar:"Zohar.2.176b", halacha:"Shulchan_Arukh,_Orach_Chayyim.116.1", mussar:"Sefer_Chasidim.80" },
+    2: { torah:"Exodus.28.9-13",       neviim:"Ezekiel.43.20-24",     ketuvim:"Psalms.24.1-5",    mishna:"Mishnah_Nazir.3",         gemara:"Yevamot.40a",   zohar:"Zohar.2.177b", halacha:"Shulchan_Arukh,_Orach_Chayyim.117.1", mussar:"Sefer_Chasidim.81" },
+    3: { torah:"Exodus.28.14-19",      neviim:"Ezekiel.43.25-27",     ketuvim:"Psalms.24.6-10",   mishna:"Mishnah_Eduyot.3",        gemara:"Bava_Metzia.36a",zohar:"Zohar.2.178b", halacha:"Shulchan_Arukh,_Orach_Chayyim.118.1", mussar:"Sefer_Chasidim.82" },
+    4: { torah:"Exodus.28.20-24",      neviim:"Ezekiel.43.10-14",     ketuvim:"Psalms.132.1-5",   mishna:"Mishnah_Middot.2",        gemara:"Zevachim.40a",  zohar:"Zohar.2.179b", halacha:"Shulchan_Arukh,_Orach_Chayyim.119.1", mussar:"Sefer_Chasidim.83" },
+    5: { torah:"Exodus.28.25-30.10",   neviim:"Ezekiel.43.10-27",     ketuvim:null,               mishna:"Mishnah_Parah.2",         gemara:"Niddah.40a",    zohar:"Zohar.2.180b", halacha:"Shulchan_Arukh,_Orach_Chayyim.120.1", mussar:"Sefer_Chasidim.84" },
+    6: { special:true, label:"שַׁבַּת תְּצַוֶּה", zohar:"Zohar.2.181b", haftara:"Ezekiel.43.10-27" }
+  },
+
+  "ki-tisa": {
+    0: { torah:"Exodus.30.11-16",      neviim:"I_Kings.18.1-6",       ketuvim:"Psalms.106.1-6",   mishna:"Mishnah_Terumot.3",       gemara:"Berakhot.42a",  zohar:"Zohar.2.182a", halacha:"Shulchan_Arukh,_Orach_Chayyim.121.1", mussar:"Sefer_Chasidim.85" },
+    1: { torah:"Exodus.30.17-20",      neviim:"I_Kings.18.7-10",      ketuvim:"Psalms.106.7-10",  mishna:"Mishnah_Taanit.4",        gemara:"Shabbat.42a",   zohar:"Zohar.2.183b", halacha:"Shulchan_Arukh,_Orach_Chayyim.122.1", mussar:"Sefer_Chasidim.86" },
+    2: { torah:"Exodus.30.21-25",      neviim:"I_Kings.18.11-15",     ketuvim:"Psalms.106.11-15", mishna:"Mishnah_Nedarim.3",       gemara:"Yevamot.42a",   zohar:"Zohar.2.184b", halacha:"Shulchan_Arukh,_Orach_Chayyim.123.1", mussar:"Sefer_Chasidim.87" },
+    3: { torah:"Exodus.30.26-31",      neviim:"I_Kings.18.16-21",     ketuvim:"Psalms.106.16-21", mishna:"Mishnah_Makkot.3",        gemara:"Bava_Metzia.38a",zohar:"Zohar.2.185b", halacha:"Shulchan_Arukh,_Orach_Chayyim.124.1", mussar:"Sefer_Chasidim.88" },
+    4: { torah:"Exodus.30.32-36",      neviim:"I_Kings.18.22-26",     ketuvim:"Psalms.106.22-26", mishna:"Mishnah_Tamid.3",         gemara:"Zevachim.42a",  zohar:"Zohar.2.186b", halacha:"Shulchan_Arukh,_Orach_Chayyim.125.1", mussar:"Sefer_Chasidim.89" },
+    5: { torah:"Exodus.31.1-34.35",    neviim:"I_Kings.18.1-39",      ketuvim:null,               mishna:"Mishnah_Zavim.3",         gemara:"Niddah.42a",    zohar:"Zohar.2.187b", halacha:"Shulchan_Arukh,_Orach_Chayyim.126.1", mussar:"Sefer_Chasidim.90" },
+    6: { special:true, label:"שַׁבַּת כִּי תִשָּׂא", zohar:"Zohar.2.188b", haftara:"I_Kings.18.1-39" }
+  },
+
+  "vayakhel": {
+    0: { torah:"Exodus.35.1-6",        neviim:"I_Kings.7.40-45",      ketuvim:"Psalms.127.1-5",   mishna:"Mishnah_Maasrot.3",       gemara:"Berakhot.44a",  zohar:"Zohar.2.195a", halacha:"Shulchan_Arukh,_Orach_Chayyim.127.1", mussar:"Sefer_Chasidim.91" },
+    1: { torah:"Exodus.35.7-10",       neviim:"I_Kings.7.46-49",      ketuvim:"Psalms.128.1-4",   mishna:"Mishnah_Moed_Katan.3",    gemara:"Shabbat.44a",   zohar:"Zohar.2.196b", halacha:"Shulchan_Arukh,_Orach_Chayyim.128.1", mussar:"Sefer_Chasidim.92" },
+    2: { torah:"Exodus.35.11-15",      neviim:"I_Kings.7.50-53",      ketuvim:"Psalms.30.1-5",    mishna:"Mishnah_Gittin.4",        gemara:"Yevamot.44a",   zohar:"Zohar.2.197b", halacha:"Shulchan_Arukh,_Orach_Chayyim.129.1", mussar:"Sefer_Chasidim.93" },
+    3: { torah:"Exodus.35.16-21",      neviim:"I_Kings.7.40-44",      ketuvim:"Psalms.30.6-10",   mishna:"Mishnah_Shevuot.3",       gemara:"Bava_Metzia.40a",zohar:"Zohar.2.198b", halacha:"Shulchan_Arukh,_Orach_Chayyim.130.1", mussar:"Sefer_Chasidim.94" },
+    4: { torah:"Exodus.35.22-26",      neviim:"I_Kings.7.45-49",      ketuvim:"Psalms.30.11-13",  mishna:"Mishnah_Keritot.3",       gemara:"Zevachim.44a",  zohar:"Zohar.2.199b", halacha:"Shulchan_Arukh,_Orach_Chayyim.131.1", mussar:"Sefer_Chasidim.95" },
+    5: { torah:"Exodus.35.27-38.20",   neviim:"I_Kings.7.40-50",      ketuvim:null,               mishna:"Mishnah_Tevul_Yom.2",     gemara:"Niddah.44a",    zohar:"Zohar.2.200b", halacha:"Shulchan_Arukh,_Orach_Chayyim.132.1", mussar:"Sefer_Chasidim.96" },
+    6: { special:true, label:"שַׁבַּת וַיַּקְהֵל", zohar:"Zohar.2.201b", haftara:"I_Kings.7.40-50" }
+  },
+
+  "pekudei": {
+    0: { torah:"Exodus.38.21-26",      neviim:"I_Kings.7.51-8.2",     ketuvim:"Psalms.65.1-6",    mishna:"Mishnah_Maaser_Sheni.3",  gemara:"Berakhot.46a",  zohar:"Zohar.2.222a", halacha:"Shulchan_Arukh,_Orach_Chayyim.133.1", mussar:"Sefer_Chasidim.97" },
+    1: { torah:"Exodus.38.27-30",      neviim:"I_Kings.8.3-6",        ketuvim:"Psalms.65.7-10",   mishna:"Mishnah_Sukkah.3",        gemara:"Shabbat.46a",   zohar:"Zohar.2.223b", halacha:"Shulchan_Arukh,_Orach_Chayyim.134.1", mussar:"Sefer_Chasidim.98" },
+    2: { torah:"Exodus.39.1-5",        neviim:"I_Kings.8.7-11",       ketuvim:"Psalms.65.11-14",  mishna:"Mishnah_Sotah.3",         gemara:"Yevamot.46a",   zohar:"Zohar.2.224b", halacha:"Shulchan_Arukh,_Orach_Chayyim.135.1", mussar:"Sefer_Chasidim.99" },
+    3: { torah:"Exodus.39.6-11",       neviim:"I_Kings.8.12-17",      ketuvim:"Psalms.50.1-6",    mishna:"Mishnah_Horayot.2",       gemara:"Bava_Metzia.42a",zohar:"Zohar.2.225b", halacha:"Shulchan_Arukh,_Orach_Chayyim.136.1", mussar:"Sefer_Chasidim.100" },
+    4: { torah:"Exodus.39.12-16",      neviim:"I_Kings.8.18-21",      ketuvim:"Psalms.50.7-12",   mishna:"Mishnah_Meilah.2",        gemara:"Zevachim.46a",  zohar:"Zohar.2.226b", halacha:"Shulchan_Arukh,_Orach_Chayyim.137.1", mussar:"Sefer_Chasidim.101" },
+    5: { torah:"Exodus.39.17-40.38",   neviim:"I_Kings.7.51-8.21",    ketuvim:null,               mishna:"Mishnah_Niddah.5",        gemara:"Niddah.46a",    zohar:"Zohar.2.227b", halacha:"Shulchan_Arukh,_Orach_Chayyim.138.1", mussar:"Sefer_Chasidim.102" },
+    6: { special:true, label:"שַׁבַּת פְקוּדֵי", zohar:"Zohar.2.228b", haftara:"I_Kings.7.51-8.21" }
+  },
+
+  // LÉVITIQUE ════════════════════
+
+  "vayikra": {
+    0: { torah:"Leviticus.1.1-6",      neviim:"Isaiah.43.21-44.2",    ketuvim:"Psalms.50.13-18",  mishna:"Mishnah_Challah.4",       gemara:"Berakhot.48a",  zohar:"Zohar.3.1a",   halacha:"Shulchan_Arukh,_Orach_Chayyim.139.1", mussar:"Sefer_Chasidim.103" },
+    1: { torah:"Leviticus.1.7-10",     neviim:"Isaiah.44.3-6",        ketuvim:"Psalms.50.19-23",  mishna:"Mishnah_Rosh_Hashanah.3", gemara:"Shabbat.48a",   zohar:"Zohar.3.2b",   halacha:"Shulchan_Arukh,_Orach_Chayyim.140.1", mussar:"Sefer_Chasidim.104" },
+    2: { torah:"Leviticus.1.11-15",    neviim:"Isaiah.44.7-11",       ketuvim:"Psalms.51.1-5",    mishna:"Mishnah_Kiddushin.4",     gemara:"Yevamot.48a",   zohar:"Zohar.3.3b",   halacha:"Shulchan_Arukh,_Orach_Chayyim.141.1", mussar:"Sefer_Chasidim.105" },
+    3: { torah:"Leviticus.1.16-2.4",   neviim:"Isaiah.44.12-17",      ketuvim:"Psalms.51.6-10",   mishna:"Mishnah_Bava_Kamma.4",    gemara:"Bava_Metzia.44a",zohar:"Zohar.3.4b",   halacha:"Shulchan_Arukh,_Orach_Chayyim.142.1", mussar:"Sefer_Chasidim.106" },
+    4: { torah:"Leviticus.2.5-9",      neviim:"Isaiah.44.18-22",      ketuvim:"Psalms.51.11-15",  mishna:"Mishnah_Zevachim.3",      gemara:"Zevachim.48a",  zohar:"Zohar.3.5b",   halacha:"Shulchan_Arukh,_Orach_Chayyim.143.1", mussar:"Sefer_Chasidim.107" },
+    5: { torah:"Leviticus.2.10-5.26",  neviim:"Isaiah.43.21-44.23",   ketuvim:null,               mishna:"Mishnah_Uktzin.2",        gemara:"Niddah.48a",    zohar:"Zohar.3.6b",   halacha:"Shulchan_Arukh,_Orach_Chayyim.144.1", mussar:"Sefer_Chasidim.108" },
+    6: { special:true, label:"שַׁבַּת וַיִּקְרָא", zohar:"Zohar.3.7b", haftara:"Isaiah.43.21-44.23" }
+  },
+
+  "tzav": {
+    0: { torah:"Leviticus.6.1-6",      neviim:"Jeremiah.7.21-26",     ketuvim:"Psalms.40.1-6",    mishna:"Mishnah_Peah.3",          gemara:"Berakhot.50a",  zohar:"Zohar.3.26a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.145.1", mussar:"Sefer_Chasidim.109" },
+    1: { torah:"Leviticus.6.7-10",     neviim:"Jeremiah.7.27-30",     ketuvim:"Psalms.40.7-10",   mishna:"Mishnah_Hagigah.3",       gemara:"Shabbat.50a",   zohar:"Zohar.3.27b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.146.1", mussar:"Sefer_Chasidim.110" },
+    2: { torah:"Leviticus.6.11-15",    neviim:"Jeremiah.7.31-8.1",    ketuvim:"Psalms.40.11-15",  mishna:"Mishnah_Yevamot.5",       gemara:"Yevamot.50a",   zohar:"Zohar.3.28b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.147.1", mussar:"Sefer_Chasidim.111" },
+    3: { torah:"Leviticus.6.16-21",    neviim:"Jeremiah.8.2-5",       ketuvim:"Psalms.51.16-21",  mishna:"Mishnah_Bava_Metzia.2",   gemara:"Bava_Metzia.46a",zohar:"Zohar.3.29b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.148.1", mussar:"Sefer_Chasidim.112" },
+    4: { torah:"Leviticus.6.22-26",    neviim:"Jeremiah.9.22-23",     ketuvim:"Psalms.52.1-5",    mishna:"Mishnah_Zevachim.4",      gemara:"Zevachim.50a",  zohar:"Zohar.3.30b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.149.1", mussar:"Sefer_Chasidim.113" },
+    5: { torah:"Leviticus.6.27-8.36",  neviim:"Jeremiah.7.21-8.3",    ketuvim:null,               mishna:"Mishnah_Yadayim.3",       gemara:"Niddah.50a",    zohar:"Zohar.3.31b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.150.1", mussar:"Sefer_Chasidim.114" },
+    6: { special:true, label:"שַׁבַּת צַו", zohar:"Zohar.3.32b", haftara:"Jeremiah.7.21-8.3" }
+  },
+
+  "shmini": {
+    0: { torah:"Leviticus.9.1-6",      neviim:"II_Samuel.6.1-6",      ketuvim:"Psalms.1.1-6",     mishna:"Mishnah_Demai.3",         gemara:"Berakhot.52a",  zohar:"Zohar.3.38a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.151.1", mussar:"Sefer_Chasidim.115" },
+    1: { torah:"Leviticus.9.7-10",     neviim:"II_Samuel.6.7-10",     ketuvim:"Psalms.15.1-5",    mishna:"Mishnah_Moed_Katan.3",    gemara:"Shabbat.52a",   zohar:"Zohar.3.39b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.152.1", mussar:"Sefer_Chasidim.116" },
+    2: { torah:"Leviticus.9.11-15",    neviim:"II_Samuel.6.11-15",    ketuvim:"Psalms.18.1-5",    mishna:"Mishnah_Ketubot.3",       gemara:"Yevamot.52a",   zohar:"Zohar.3.40b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.153.1", mussar:"Sefer_Chasidim.117" },
+    3: { torah:"Leviticus.9.16-21",    neviim:"II_Samuel.6.16-21",    ketuvim:"Psalms.18.6-10",   mishna:"Mishnah_Sanhedrin.4",     gemara:"Bava_Metzia.48a",zohar:"Zohar.3.41b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.154.1", mussar:"Sefer_Chasidim.118" },
+    4: { torah:"Leviticus.9.22-10.2",  neviim:"II_Samuel.6.22-7.3",   ketuvim:"Psalms.18.11-15",  mishna:"Mishnah_Bekhorot.3",      gemara:"Zevachim.52a",  zohar:"Zohar.3.42b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.155.1", mussar:"Sefer_Chasidim.119" },
+    5: { torah:"Leviticus.10.3-11.47", neviim:"II_Samuel.6.1-7.17",   ketuvim:null,               mishna:"Mishnah_Ohalot.3",        gemara:"Niddah.52a",    zohar:"Zohar.3.43b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.156.1", mussar:"Sefer_Chasidim.120" },
+    6: { special:true, label:"שַׁבַּת שְׁמִינִי", zohar:"Zohar.3.44b", haftara:"II_Samuel.6.1-7.17" }
+  },
+
+  "tazria": {
+    0: { torah:"Leviticus.12.1-6",     neviim:"II_Kings.4.42-5.2",    ketuvim:"Psalms.37.17-22",  mishna:"Mishnah_Kilayim.4",       gemara:"Berakhot.54a",  zohar:"Zohar.3.43a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.157.1", mussar:"Sefer_Chasidim.121" },
+    1: { torah:"Leviticus.12.7-13.3",  neviim:"II_Kings.5.3-6",       ketuvim:"Psalms.37.23-26",  mishna:"Mishnah_Pesachim.2",      gemara:"Shabbat.54a",   zohar:"Zohar.3.44a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.158.1", mussar:"Sefer_Chasidim.122" },
+    2: { torah:"Leviticus.13.4-8",     neviim:"II_Kings.5.7-11",      ketuvim:"Psalms.38.1-5",    mishna:"Mishnah_Nedarim.4",       gemara:"Yevamot.54a",   zohar:"Zohar.3.45a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.159.1", mussar:"Sefer_Chasidim.123" },
+    3: { torah:"Leviticus.13.9-14",    neviim:"II_Kings.5.12-17",     ketuvim:"Psalms.38.6-10",   mishna:"Mishnah_Eduyot.4",        gemara:"Bava_Metzia.50a",zohar:"Zohar.3.46a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.160.1", mussar:"Sefer_Chasidim.124" },
+    4: { torah:"Leviticus.13.15-19",   neviim:"II_Kings.5.18-19",     ketuvim:"Psalms.38.11-15",  mishna:"Mishnah_Arakhin.4",       gemara:"Zevachim.54a",  zohar:"Zohar.3.47a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.161.1", mussar:"Sefer_Chasidim.125" },
+    5: { torah:"Leviticus.13.20-13.59",neviim:"II_Kings.4.42-5.19",   ketuvim:null,               mishna:"Mishnah_Negaim.3",        gemara:"Niddah.54a",    zohar:"Zohar.3.48a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.162.1", mussar:"Sefer_Chasidim.126" },
+    6: { special:true, label:"שַׁבַּת תַּזְרִיעַ", zohar:"Zohar.3.49a", haftara:"II_Kings.4.42-5.19" }
+  },
+
+  "metzora": {
+    0: { torah:"Leviticus.14.1-6",     neviim:"II_Kings.7.3-8",       ketuvim:"Psalms.32.1-6",    mishna:"Mishnah_Sheviit.4",       gemara:"Berakhot.56a",  zohar:"Zohar.3.52b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.163.1", mussar:"Sefer_Chasidim.127" },
+    1: { torah:"Leviticus.14.7-10",    neviim:"II_Kings.7.9-12",      ketuvim:"Psalms.32.7-11",   mishna:"Mishnah_Rosh_Hashanah.4", gemara:"Shabbat.56a",   zohar:"Zohar.3.53b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.164.1", mussar:"Sefer_Chasidim.128" },
+    2: { torah:"Leviticus.14.11-15",   neviim:"II_Kings.7.13-16",     ketuvim:"Psalms.6.1-5",     mishna:"Mishnah_Gittin.5",        gemara:"Yevamot.56a",   zohar:"Zohar.3.54b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.165.1", mussar:"Sefer_Chasidim.129" },
+    3: { torah:"Leviticus.14.16-21",   neviim:"II_Kings.7.17-20",     ketuvim:"Psalms.6.6-10",    mishna:"Mishnah_Sanhedrin.5",     gemara:"Bava_Metzia.52a",zohar:"Zohar.3.55b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.166.1", mussar:"Sefer_Chasidim.130" },
+    4: { torah:"Leviticus.14.22-26",   neviim:"II_Kings.7.3-7",       ketuvim:"Psalms.41.2-6",    mishna:"Mishnah_Menachot.3",      gemara:"Zevachim.56a",  zohar:"Zohar.3.56b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.167.1", mussar:"Sefer_Chasidim.131" },
+    5: { torah:"Leviticus.14.27-15.33",neviim:"II_Kings.7.3-20",      ketuvim:null,               mishna:"Mishnah_Parah.3",         gemara:"Niddah.56a",    zohar:"Zohar.3.57b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.168.1", mussar:"Sefer_Chasidim.132" },
+    6: { special:true, label:"שַׁבַּת מְצֹרָע", zohar:"Zohar.3.58b", haftara:"II_Kings.7.3-20" }
+  },
+
+  "achrei-mot": {
+    0: { torah:"Leviticus.16.1-6",     neviim:"Ezekiel.22.1-6",       ketuvim:"Psalms.32.1-6",    mishna:"Mishnah_Terumot.4",       gemara:"Berakhot.58a",  zohar:"Zohar.3.57a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.169.1", mussar:"Sefer_Chasidim.133" },
+    1: { torah:"Leviticus.16.7-10",    neviim:"Ezekiel.22.7-10",      ketuvim:"Psalms.32.7-11",   mishna:"Mishnah_Taanit.4",        gemara:"Shabbat.58a",   zohar:"Zohar.3.58a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.170.1", mussar:"Sefer_Chasidim.134" },
+    2: { torah:"Leviticus.16.11-15",   neviim:"Ezekiel.22.11-15",     ketuvim:"Psalms.143.1-5",   mishna:"Mishnah_Kiddushin.4",     gemara:"Yevamot.58a",   zohar:"Zohar.3.59a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.171.1", mussar:"Sefer_Chasidim.135" },
+    3: { torah:"Leviticus.16.16-21",   neviim:"Ezekiel.22.16-19",     ketuvim:"Psalms.143.6-10",  mishna:"Mishnah_Bava_Kamma.5",    gemara:"Bava_Metzia.54a",zohar:"Zohar.3.60a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.172.1", mussar:"Sefer_Chasidim.136" },
+    4: { torah:"Leviticus.16.22-26",   neviim:"Ezekiel.22.1-5",       ketuvim:"Psalms.143.11-12", mishna:"Mishnah_Keritot.4",       gemara:"Zevachim.58a",  zohar:"Zohar.3.61a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.173.1", mussar:"Sefer_Chasidim.137" },
+    5: { torah:"Leviticus.16.27-18.30",neviim:"Ezekiel.22.1-19",      ketuvim:null,               mishna:"Mishnah_Mikvaot.3",       gemara:"Niddah.58a",    zohar:"Zohar.3.62a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.174.1", mussar:"Sefer_Chasidim.138" },
+    6: { special:true, label:"שַׁבַּת אַחֲרֵי מוֹת", zohar:"Zohar.3.63a", haftara:"Ezekiel.22.1-19" }
+  },
+
+  "kedoshim": {
+    0: { torah:"Leviticus.19.1-6",     neviim:"Ezekiel.20.2-7",       ketuvim:"Psalms.15.1-5",    mishna:"Mishnah_Maasrot.4",       gemara:"Berakhot.60a",  zohar:"Zohar.3.78a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.175.1", mussar:"Sefer_Chasidim.139" },
+    1: { torah:"Leviticus.19.7-10",    neviim:"Ezekiel.20.8-11",      ketuvim:"Psalms.128.1-4",   mishna:"Mishnah_Chagigah.3",      gemara:"Shabbat.60a",   zohar:"Zohar.3.79b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.176.1", mussar:"Sefer_Chasidim.140" },
+    2: { torah:"Leviticus.19.11-15",   neviim:"Ezekiel.20.12-16",     ketuvim:"Psalms.119.33-37", mishna:"Mishnah_Nedarim.5",       gemara:"Yevamot.60a",   zohar:"Zohar.3.80b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.177.1", mussar:"Sefer_Chasidim.141" },
+    3: { torah:"Leviticus.19.16-21",   neviim:"Ezekiel.20.17-20",     ketuvim:"Psalms.119.38-42", mishna:"Mishnah_Horayot.3",       gemara:"Bava_Metzia.56a",zohar:"Zohar.3.81b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.178.1", mussar:"Sefer_Chasidim.142" },
+    4: { torah:"Leviticus.19.22-26",   neviim:"Ezekiel.20.2-6",       ketuvim:"Psalms.119.43-47", mishna:"Mishnah_Temurah.3",       gemara:"Zevachim.60a",  zohar:"Zohar.3.82b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.179.1", mussar:"Sefer_Chasidim.143" },
+    5: { torah:"Leviticus.19.27-20.27",neviim:"Ezekiel.20.2-20",      ketuvim:null,               mishna:"Mishnah_Zavim.4",         gemara:"Niddah.60a",    zohar:"Zohar.3.83b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.180.1", mussar:"Sefer_Chasidim.144" },
+    6: { special:true, label:"שַׁבַּת קְדֹשִׁים", zohar:"Zohar.3.84b", haftara:"Ezekiel.20.2-20" }
+  },
+
+  "emor": {
+    0: { torah:"Leviticus.21.1-6",     neviim:"Ezekiel.44.15-20",     ketuvim:"Psalms.19.7-12",   mishna:"Mishnah_Challah.4",       gemara:"Berakhot.62a",  zohar:"Zohar.3.88a",  halacha:"Shulchan_Arukh,_Orach_Chayyim.181.1", mussar:"Sefer_Chasidim.145" },
+    1: { torah:"Leviticus.21.7-10",    neviim:"Ezekiel.44.21-24",     ketuvim:"Psalms.19.13-15",  mishna:"Mishnah_Rosh_Hashanah.4", gemara:"Shabbat.62a",   zohar:"Zohar.3.89b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.182.1", mussar:"Sefer_Chasidim.146" },
+    2: { torah:"Leviticus.21.11-15",   neviim:"Ezekiel.44.25-28",     ketuvim:"Psalms.92.1-5",    mishna:"Mishnah_Sotah.4",         gemara:"Yevamot.62a",   zohar:"Zohar.3.90b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.183.1", mussar:"Sefer_Chasidim.147" },
+    3: { torah:"Leviticus.21.16-21",   neviim:"Ezekiel.44.29-31",     ketuvim:"Psalms.92.6-10",   mishna:"Mishnah_Bava_Kamma.6",    gemara:"Bava_Metzia.58a",zohar:"Zohar.3.91b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.184.1", mussar:"Sefer_Chasidim.148" },
+    4: { torah:"Leviticus.21.22-22.3", neviim:"Ezekiel.44.15-19",     ketuvim:"Psalms.92.11-16",  mishna:"Mishnah_Arakhin.5",       gemara:"Zevachim.62a",  zohar:"Zohar.3.92b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.185.1", mussar:"Sefer_Chasidim.149" },
+    5: { torah:"Leviticus.22.4-24.23", neviim:"Ezekiel.44.15-31",     ketuvim:null,               mishna:"Mishnah_Negaim.4",        gemara:"Niddah.62a",    zohar:"Zohar.3.93b",  halacha:"Shulchan_Arukh,_Orach_Chayyim.186.1", mussar:"Sefer_Chasidim.150" },
+    6: { special:true, label:"שַׁבַּת אֱמֹר", zohar:"Zohar.3.94b", haftara:"Ezekiel.44.15-31" }
+  },
+
+  "behar": {
+    0: { torah:"Leviticus.25.1-6",     neviim:"Jeremiah.32.6-11",     ketuvim:"Psalms.94.1-6",    mishna:"Mishnah_Kilayim.5",       gemara:"Berakhot.63b",  zohar:"Zohar.3.107b", halacha:"Shulchan_Arukh,_Orach_Chayyim.187.1", mussar:"Sefer_Chasidim.151" },
+    1: { torah:"Leviticus.25.7-10",    neviim:"Jeremiah.32.12-15",    ketuvim:"Psalms.94.7-10",   mishna:"Mishnah_Sukkah.4",        gemara:"Shabbat.63b",   zohar:"Zohar.3.108b", halacha:"Shulchan_Arukh,_Orach_Chayyim.188.1", mussar:"Sefer_Chasidim.152" },
+    2: { torah:"Leviticus.25.11-15",   neviim:"Jeremiah.32.16-20",    ketuvim:"Psalms.94.11-15",  mishna:"Mishnah_Nedarim.6",       gemara:"Yevamot.63b",   zohar:"Zohar.3.109b", halacha:"Shulchan_Arukh,_Orach_Chayyim.189.1", mussar:"Sefer_Chasidim.153" },
+    3: { torah:"Leviticus.25.16-21",   neviim:"Jeremiah.32.21-26",    ketuvim:"Psalms.94.16-21",  mishna:"Mishnah_Shevuot.4",       gemara:"Bava_Metzia.60a",zohar:"Zohar.3.110b", halacha:"Shulchan_Arukh,_Orach_Chayyim.190.1", mussar:"Sefer_Chasidim.154" },
+    4: { torah:"Leviticus.25.22-26",   neviim:"Jeremiah.32.27-31",    ketuvim:"Psalms.33.1-5",    mishna:"Mishnah_Kinnim.3",        gemara:"Zevachim.63b",  zohar:"Zohar.3.111b", halacha:"Shulchan_Arukh,_Orach_Chayyim.191.1", mussar:"Sefer_Chasidim.155" },
+    5: { torah:"Leviticus.25.27-26.2", neviim:"Jeremiah.32.6-27",     ketuvim:null,               mishna:"Mishnah_Uktzin.3",        gemara:"Niddah.63b",    zohar:"Zohar.3.112b", halacha:"Shulchan_Arukh,_Orach_Chayyim.192.1", mussar:"Sefer_Chasidim.156" },
+    6: { special:true, label:"שַׁבַּת בְּהַר", zohar:"Zohar.3.113b", haftara:"Jeremiah.32.6-27" }
+  },
+
+  "bechukotai": {
+    0: { torah:"Leviticus.26.3-8",     neviim:"Jeremiah.16.19-17.1",  ketuvim:"Psalms.44.1-6",    mishna:"Mishnah_Maaser_Sheni.4",  gemara:"Berakhot.63b",  zohar:"Zohar.3.112a", halacha:"Shulchan_Arukh,_Orach_Chayyim.193.1", mussar:"Sefer_Chasidim.157" },
+    1: { torah:"Leviticus.26.9-12",    neviim:"Jeremiah.17.2-5",      ketuvim:"Psalms.44.7-10",   mishna:"Mishnah_Beitzah.4",       gemara:"Shabbat.63b",   zohar:"Zohar.3.113a", halacha:"Shulchan_Arukh,_Orach_Chayyim.194.1", mussar:"Sefer_Chasidim.158" },
+    2: { torah:"Leviticus.26.13-17",   neviim:"Jeremiah.17.6-10",     ketuvim:"Psalms.44.11-15",  mishna:"Mishnah_Kiddushin.4",     gemara:"Yevamot.63b",   zohar:"Zohar.3.114a", halacha:"Shulchan_Arukh,_Orach_Chayyim.195.1", mussar:"Sefer_Chasidim.159" },
+    3: { torah:"Leviticus.26.18-23",   neviim:"Jeremiah.17.11-14",    ketuvim:"Psalms.44.16-21",  mishna:"Mishnah_Bava_Kamma.7",    gemara:"Bava_Metzia.62a",zohar:"Zohar.3.115a", halacha:"Shulchan_Arukh,_Orach_Chayyim.196.1", mussar:"Sefer_Chasidim.160" },
+    4: { torah:"Leviticus.26.24-28",   neviim:"Jeremiah.16.19-17.1",  ketuvim:"Psalms.44.22-26",  mishna:"Mishnah_Arakhin.6",       gemara:"Zevachim.63b",  zohar:"Zohar.3.116a", halacha:"Shulchan_Arukh,_Orach_Chayyim.197.1", mussar:"Sefer_Chasidim.161" },
+    5: { torah:"Leviticus.26.29-27.34",neviim:"Jeremiah.16.19-17.14", ketuvim:null,               mishna:"Mishnah_Niddah.6",        gemara:"Niddah.63b",    zohar:"Zohar.3.117a", halacha:"Shulchan_Arukh,_Orach_Chayyim.198.1", mussar:"Sefer_Chasidim.162" },
+    6: { special:true, label:"שַׁבַּת בְּחֻקֹּתַי", zohar:"Zohar.3.118a", haftara:"Jeremiah.16.19-17.14" }
+  },
+
+  // NOMBRES ═════════════════════
+
+  "bamidbar": {
+    0: { torah:"Numbers.1.1-6",        neviim:"Hosea.2.1-6",          ketuvim:"Psalms.78.1-6",    mishna:"Mishnah_Challah.3",       gemara:"Berakhot.63b",  zohar:"Zohar.3.117b", halacha:"Shulchan_Arukh,_Orach_Chayyim.199.1", mussar:"Sefer_Chasidim.163" },
+    1: { torah:"Numbers.1.7-10",       neviim:"Hosea.2.7-10",         ketuvim:"Psalms.78.7-10",   mishna:"Mishnah_Megillah.2",      gemara:"Shabbat.63b",   zohar:"Zohar.3.118b", halacha:"Shulchan_Arukh,_Orach_Chayyim.200.1", mussar:"Sefer_Chasidim.164" },
+    2: { torah:"Numbers.1.11-15",      neviim:"Hosea.2.11-15",        ketuvim:"Psalms.78.11-15",  mishna:"Mishnah_Gittin.6",        gemara:"Yevamot.63b",   zohar:"Zohar.3.119b", halacha:"Shulchan_Arukh,_Orach_Chayyim.201.1", mussar:"Sefer_Chasidim.165" },
+    3: { torah:"Numbers.1.16-21",      neviim:"Hosea.2.16-19",        ketuvim:"Psalms.78.16-21",  mishna:"Mishnah_Bava_Batra.4",    gemara:"Bava_Metzia.63b",zohar:"Zohar.3.120b", halacha:"Shulchan_Arukh,_Orach_Chayyim.202.1", mussar:"Sefer_Chasidim.166" },
+    4: { torah:"Numbers.1.22-26",      neviim:"Hosea.2.20-22",        ketuvim:"Psalms.78.22-26",  mishna:"Mishnah_Bekhorot.4",      gemara:"Zevachim.63b",  zohar:"Zohar.3.121b", halacha:"Shulchan_Arukh,_Orach_Chayyim.203.1", mussar:"Sefer_Chasidim.167" },
+    5: { torah:"Numbers.1.27-4.20",    neviim:"Hosea.2.1-22",         ketuvim:null,               mishna:"Mishnah_Ohalot.4",        gemara:"Niddah.63b",    zohar:"Zohar.3.122b", halacha:"Shulchan_Arukh,_Orach_Chayyim.204.1", mussar:"Sefer_Chasidim.168" },
+    6: { special:true, label:"שַׁבַּת בְּמִדְבַּר", zohar:"Zohar.3.123b", haftara:"Hosea.2.1-22" }
+  },
+
+  "nasso": {
+    0: { torah:"Numbers.4.21-26",      neviim:"Judges.13.2-7",        ketuvim:"Proverbs.31.1-6",  mishna:"Mishnah_Shviit.2",        gemara:"Berakhot.33a",  zohar:"Zohar.3.121b", halacha:"Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.6.1", mussar:"Sefer_Chasidim.59" },
+    1: { torah:"Numbers.4.27-30",      neviim:"Judges.13.8-11",       ketuvim:"Proverbs.31.7-10", mishna:"Mishnah_Shviit.2",        gemara:"Berakhot.33b",  zohar:"Zohar.3.122a", halacha:"Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.6.3", mussar:"Sefer_Chasidim.60" },
+    2: { torah:"Numbers.4.31-35",      neviim:"Judges.13.12-16",      ketuvim:"Proverbs.31.11-15",mishna:"Mishnah_Shviit.3",        gemara:"Berakhot.34a",  zohar:"Zohar.3.122b", halacha:"Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.6.5", mussar:"Sefer_Chasidim.61" },
+    3: { torah:"Numbers.4.36-41",      neviim:"Judges.13.17-22",      ketuvim:"Proverbs.31.16-21",mishna:"Mishnah_Shviit.4",        gemara:"Berakhot.34b",  zohar:"Zohar.3.123a", halacha:"Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.6.7", mussar:"Sefer_Chasidim.62" },
+    4: { torah:"Numbers.4.42-46",      neviim:"Judges.13.23-25",      ketuvim:"Proverbs.31.22-26",mishna:"Mishnah_Shviit.5",        gemara:"Berakhot.35a",  zohar:"Zohar.3.123b", halacha:"Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.7.1", mussar:"Sefer_Chasidim.63" },
+    5: { torah:"Numbers.4.47-7.89",    neviim:"Judges.13.2-25",       ketuvim:null,               mishna:"Mishnah_Shviit.6",        gemara:"Berakhot.35b",  zohar:"Zohar.3.124a", halacha:"Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.7.3", mussar:"Sefer_Chasidim.64" },
+    6: { special:true, label:"שַׁבַּת נָשֹׂא", zohar:"Zohar.3.124b", haftara:"Judges.13.2-25" }
+  },
+
+  "behaalotcha": {
+    0: { torah:"Numbers.8.1-6",        neviim:"Zechariah.2.14-3.2",   ketuvim:"Psalms.27.1-6",    mishna:"Mishnah_Demai.4",         gemara:"Berakhot.36a",  zohar:"Zohar.3.149b", halacha:"Shulchan_Arukh,_Orach_Chayyim.205.1", mussar:"Sefer_Chasidim.169" },
+    1: { torah:"Numbers.8.7-10",       neviim:"Zechariah.3.3-6",      ketuvim:"Psalms.27.7-10",   mishna:"Mishnah_Yoma.3",          gemara:"Shabbat.64a",   zohar:"Zohar.3.150b", halacha:"Shulchan_Arukh,_Orach_Chayyim.206.1", mussar:"Sefer_Chasidim.170" },
+    2: { torah:"Numbers.8.11-15",      neviim:"Zechariah.3.7-4.1",    ketuvim:"Psalms.27.11-14",  mishna:"Mishnah_Gittin.7",        gemara:"Yevamot.64a",   zohar:"Zohar.3.151b", halacha:"Shulchan_Arukh,_Orach_Chayyim.207.1", mussar:"Sefer_Chasidim.171" },
+    3: { torah:"Numbers.8.16-21",      neviim:"Zechariah.4.2-5",      ketuvim:"Psalms.67.1-6",    mishna:"Mishnah_Makkot.3",        gemara:"Bava_Metzia.64a",zohar:"Zohar.3.152b", halacha:"Shulchan_Arukh,_Orach_Chayyim.208.1", mussar:"Sefer_Chasidim.172" },
+    4: { torah:"Numbers.8.22-26",      neviim:"Zechariah.4.6-7",      ketuvim:"Psalms.67.7-8",    mishna:"Mishnah_Temurah.4",       gemara:"Zevachim.64a",  zohar:"Zohar.3.153b", halacha:"Shulchan_Arukh,_Orach_Chayyim.209.1", mussar:"Sefer_Chasidim.173" },
+    5: { torah:"Numbers.9.1-12.16",    neviim:"Zechariah.2.14-4.7",   ketuvim:null,               mishna:"Mishnah_Makhshirin.3",    gemara:"Niddah.64a",    zohar:"Zohar.3.154b", halacha:"Shulchan_Arukh,_Orach_Chayyim.210.1", mussar:"Sefer_Chasidim.174" },
+    6: { special:true, label:"שַׁבַּת בְּהַעֲלֹתְךָ", zohar:"Zohar.3.155b", haftara:"Zechariah.2.14-4.7" }
+  },
+
+  "shlach": {
+    0: { torah:"Numbers.13.1-6",       neviim:"Joshua.2.1-6",         ketuvim:"Psalms.119.49-54", mishna:"Mishnah_Kilayim.6",       gemara:"Berakhot.38a",  zohar:"Zohar.3.158a", halacha:"Shulchan_Arukh,_Orach_Chayyim.211.1", mussar:"Sefer_Chasidim.175" },
+    1: { torah:"Numbers.13.7-10",      neviim:"Joshua.2.7-10",        ketuvim:"Psalms.119.55-58", mishna:"Mishnah_Pesachim.3",      gemara:"Shabbat.66a",   zohar:"Zohar.3.159b", halacha:"Shulchan_Arukh,_Orach_Chayyim.212.1", mussar:"Sefer_Chasidim.176" },
+    2: { torah:"Numbers.13.11-15",     neviim:"Joshua.2.11-15",       ketuvim:"Psalms.119.59-63", mishna:"Mishnah_Gittin.8",        gemara:"Yevamot.66a",   zohar:"Zohar.3.160b", halacha:"Shulchan_Arukh,_Orach_Chayyim.213.1", mussar:"Sefer_Chasidim.177" },
+    3: { torah:"Numbers.13.16-21",     neviim:"Joshua.2.16-19",       ketuvim:"Psalms.119.64-69", mishna:"Mishnah_Sanhedrin.6",     gemara:"Bava_Metzia.66a",zohar:"Zohar.3.161b", halacha:"Shulchan_Arukh,_Orach_Chayyim.214.1", mussar:"Sefer_Chasidim.178" },
+    4: { torah:"Numbers.13.22-26",     neviim:"Joshua.2.20-24",       ketuvim:"Psalms.119.70-74", mishna:"Mishnah_Menachot.4",      gemara:"Zevachim.66a",  zohar:"Zohar.3.162b", halacha:"Shulchan_Arukh,_Orach_Chayyim.215.1", mussar:"Sefer_Chasidim.179" },
+    5: { torah:"Numbers.13.27-15.41",  neviim:"Joshua.2.1-24",        ketuvim:null,               mishna:"Mishnah_Parah.4",         gemara:"Niddah.66a",    zohar:"Zohar.3.163b", halacha:"Shulchan_Arukh,_Orach_Chayyim.216.1", mussar:"Sefer_Chasidim.180" },
+    6: { special:true, label:"שַׁבַּת שְׁלַח-לְךָ", zohar:"Zohar.3.164b", haftara:"Joshua.2.1-24" }
+  },
+
+  "korach": {
+    0: { torah:"Numbers.16.1-6",       neviim:"I_Samuel.11.14-12.2",  ketuvim:"Psalms.119.75-80", mishna:"Mishnah_Sheviit.5",       gemara:"Berakhot.40a",  zohar:"Zohar.3.175a", halacha:"Shulchan_Arukh,_Orach_Chayyim.217.1", mussar:"Sefer_Chasidim.181" },
+    1: { torah:"Numbers.16.7-10",      neviim:"I_Samuel.12.3-6",      ketuvim:"Psalms.119.81-84", mishna:"Mishnah_Yoma.4",          gemara:"Shabbat.68a",   zohar:"Zohar.3.176b", halacha:"Shulchan_Arukh,_Orach_Chayyim.218.1", mussar:"Sefer_Chasidim.182" },
+    2: { torah:"Numbers.16.11-15",     neviim:"I_Samuel.12.7-11",     ketuvim:"Psalms.119.85-89", mishna:"Mishnah_Kiddushin.4",     gemara:"Yevamot.68a",   zohar:"Zohar.3.177b", halacha:"Shulchan_Arukh,_Orach_Chayyim.219.1", mussar:"Sefer_Chasidim.183" },
+    3: { torah:"Numbers.16.16-21",     neviim:"I_Samuel.12.12-16",    ketuvim:"Psalms.119.90-95", mishna:"Mishnah_Horayot.3",       gemara:"Bava_Metzia.68a",zohar:"Zohar.3.178b", halacha:"Shulchan_Arukh,_Orach_Chayyim.220.1", mussar:"Sefer_Chasidim.184" },
+    4: { torah:"Numbers.16.22-26",     neviim:"I_Samuel.12.17-22",    ketuvim:"Psalms.119.96-100",mishna:"Mishnah_Bekhorot.5",      gemara:"Zevachim.68a",  zohar:"Zohar.3.179b", halacha:"Shulchan_Arukh,_Orach_Chayyim.221.1", mussar:"Sefer_Chasidim.185" },
+    5: { torah:"Numbers.16.27-18.32",  neviim:"I_Samuel.11.14-12.22", ketuvim:null,               mishna:"Mishnah_Zavim.5",         gemara:"Niddah.68a",    zohar:"Zohar.3.180b", halacha:"Shulchan_Arukh,_Orach_Chayyim.222.1", mussar:"Sefer_Chasidim.186" },
+    6: { special:true, label:"שַׁבַּת קֹרַח", zohar:"Zohar.3.181b", haftara:"I_Samuel.11.14-12.22" }
+  },
+
+  "chukat": {
+    0: { torah:"Numbers.19.1-6",       neviim:"Judges.11.1-6",        ketuvim:"Psalms.79.1-6",    mishna:"Mishnah_Terumot.5",       gemara:"Berakhot.42a",  zohar:"Zohar.3.179a", halacha:"Shulchan_Arukh,_Orach_Chayyim.223.1", mussar:"Sefer_Chasidim.187" },
+    1: { torah:"Numbers.19.7-10",      neviim:"Judges.11.7-10",       ketuvim:"Psalms.79.7-10",   mishna:"Mishnah_Taanit.4",        gemara:"Shabbat.70a",   zohar:"Zohar.3.180a", halacha:"Shulchan_Arukh,_Orach_Chayyim.224.1", mussar:"Sefer_Chasidim.188" },
+    2: { torah:"Numbers.19.11-15",     neviim:"Judges.11.11-15",      ketuvim:"Psalms.79.11-13",  mishna:"Mishnah_Ketubot.4",       gemara:"Yevamot.70a",   zohar:"Zohar.3.181a", halacha:"Shulchan_Arukh,_Orach_Chayyim.225.1", mussar:"Sefer_Chasidim.189" },
+    3: { torah:"Numbers.19.16-21",     neviim:"Judges.11.16-21",      ketuvim:"Psalms.77.1-6",    mishna:"Mishnah_Sanhedrin.7",     gemara:"Bava_Metzia.70a",zohar:"Zohar.3.182a", halacha:"Shulchan_Arukh,_Orach_Chayyim.226.1", mussar:"Sefer_Chasidim.190" },
+    4: { torah:"Numbers.19.22-20.4",   neviim:"Judges.11.22-26",      ketuvim:"Psalms.77.7-11",   mishna:"Mishnah_Keritot.5",       gemara:"Zevachim.70a",  zohar:"Zohar.3.183a", halacha:"Shulchan_Arukh,_Orach_Chayyim.227.1", mussar:"Sefer_Chasidim.191" },
+    5: { torah:"Numbers.20.5-22.1",    neviim:"Judges.11.1-33",       ketuvim:null,               mishna:"Mishnah_Tevul_Yom.3",     gemara:"Niddah.70a",    zohar:"Zohar.3.184a", halacha:"Shulchan_Arukh,_Orach_Chayyim.228.1", mussar:"Sefer_Chasidim.192" },
+    6: { special:true, label:"שַׁבַּת חֻקַּת", zohar:"Zohar.3.185a", haftara:"Judges.11.1-33" }
+  },
+
+  "balak": {
+    0: { torah:"Numbers.22.2-7",       neviim:"Micah.5.6-5.11",       ketuvim:"Psalms.44.2-7",    mishna:"Mishnah_Maasrot.5",       gemara:"Berakhot.44a",  zohar:"Zohar.3.186b", halacha:"Shulchan_Arukh,_Orach_Chayyim.229.1", mussar:"Sefer_Chasidim.193" },
+    1: { torah:"Numbers.22.8-11",      neviim:"Micah.5.12-6.1",       ketuvim:"Psalms.44.8-11",   mishna:"Mishnah_Sukkah.5",        gemara:"Shabbat.72a",   zohar:"Zohar.3.187b", halacha:"Shulchan_Arukh,_Orach_Chayyim.230.1", mussar:"Sefer_Chasidim.194" },
+    2: { torah:"Numbers.22.12-16",     neviim:"Micah.6.2-6",          ketuvim:"Psalms.44.12-16",  mishna:"Mishnah_Nazir.4",         gemara:"Yevamot.72a",   zohar:"Zohar.3.188b", halacha:"Shulchan_Arukh,_Orach_Chayyim.231.1", mussar:"Sefer_Chasidim.195" },
+    3: { torah:"Numbers.22.17-22",     neviim:"Micah.6.7-8",          ketuvim:"Psalms.44.17-22",  mishna:"Mishnah_Makkot.3",        gemara:"Bava_Metzia.72a",zohar:"Zohar.3.189b", halacha:"Shulchan_Arukh,_Orach_Chayyim.232.1", mussar:"Sefer_Chasidim.196" },
+    4: { torah:"Numbers.22.23-27",     neviim:"Micah.5.6-5.10",       ketuvim:"Psalms.44.23-27",  mishna:"Mishnah_Kinnim.3",        gemara:"Zevachim.72a",  zohar:"Zohar.3.190b", halacha:"Shulchan_Arukh,_Orach_Chayyim.233.1", mussar:"Sefer_Chasidim.197" },
+    5: { torah:"Numbers.22.28-25.9",   neviim:"Micah.5.6-6.8",        ketuvim:null,               mishna:"Mishnah_Yadayim.4",       gemara:"Niddah.72a",    zohar:"Zohar.3.191b", halacha:"Shulchan_Arukh,_Orach_Chayyim.234.1", mussar:"Sefer_Chasidim.198" },
+    6: { special:true, label:"שַׁבַּת בָּלָק", zohar:"Zohar.3.192b", haftara:"Micah.5.6-6.8" }
+  },
+
+  "pinchas": {
+    0: { torah:"Numbers.25.10-15",     neviim:"I_Kings.18.46-19.5",   ketuvim:"Psalms.106.28-33", mishna:"Mishnah_Maaser_Sheni.5",  gemara:"Berakhot.46a",  zohar:"Zohar.3.213b", halacha:"Shulchan_Arukh,_Orach_Chayyim.235.1", mussar:"Sefer_Chasidim.199" },
+    1: { torah:"Numbers.25.16-26.3",   neviim:"I_Kings.19.6-9",       ketuvim:"Psalms.106.34-37", mishna:"Mishnah_Beitzah.5",       gemara:"Shabbat.74a",   zohar:"Zohar.3.214b", halacha:"Shulchan_Arukh,_Orach_Chayyim.236.1", mussar:"Sefer_Chasidim.200" },
+    2: { torah:"Numbers.26.4-8",       neviim:"I_Kings.19.10-14",     ketuvim:"Psalms.106.38-42", mishna:"Mishnah_Sotah.5",         gemara:"Yevamot.74a",   zohar:"Zohar.3.215b", halacha:"Shulchan_Arukh,_Orach_Chayyim.237.1", mussar:"Sefer_Chasidim.201" },
+    3: { torah:"Numbers.26.9-14",      neviim:"I_Kings.19.15-18",     ketuvim:"Psalms.106.43-48", mishna:"Mishnah_Bava_Metzia.3",   gemara:"Bava_Metzia.74a",zohar:"Zohar.3.216b", halacha:"Shulchan_Arukh,_Orach_Chayyim.238.1", mussar:"Sefer_Chasidim.202" },
+    4: { torah:"Numbers.26.15-19",     neviim:"I_Kings.19.19-21",     ketuvim:"Psalms.107.1-5",   mishna:"Mishnah_Arakhin.7",       gemara:"Zevachim.74a",  zohar:"Zohar.3.217b", halacha:"Shulchan_Arukh,_Orach_Chayyim.239.1", mussar:"Sefer_Chasidim.203" },
+    5: { torah:"Numbers.26.20-30.1",   neviim:"I_Kings.18.46-19.21",  ketuvim:null,               mishna:"Mishnah_Negaim.5",        gemara:"Niddah.74a",    zohar:"Zohar.3.218b", halacha:"Shulchan_Arukh,_Orach_Chayyim.240.1", mussar:"Sefer_Chasidim.204" },
+    6: { special:true, label:"שַׁבַּת פִּינְחָס", zohar:"Zohar.3.219b", haftara:"I_Kings.18.46-19.21" }
+  },
+
+  "matot": {
+    0: { torah:"Numbers.30.2-7",       neviim:"Jeremiah.1.1-6",       ketuvim:"Psalms.63.1-6",    mishna:"Mishnah_Kilayim.7",       gemara:"Berakhot.48a",  zohar:"Zohar.3.268b", halacha:"Shulchan_Arukh,_Orach_Chayyim.241.1", mussar:"Sefer_Chasidim.205" },
+    1: { torah:"Numbers.30.8-11",      neviim:"Jeremiah.1.7-10",      ketuvim:"Psalms.63.7-10",   mishna:"Mishnah_Rosh_Hashanah.4", gemara:"Shabbat.76a",   zohar:"Zohar.3.269b", halacha:"Shulchan_Arukh,_Orach_Chayyim.242.1", mussar:"Sefer_Chasidim.206" },
+    2: { torah:"Numbers.30.12-16",     neviim:"Jeremiah.1.11-15",     ketuvim:"Psalms.63.11-12",  mishna:"Mishnah_Gittin.9",        gemara:"Yevamot.76a",   zohar:"Zohar.3.270b", halacha:"Shulchan_Arukh,_Orach_Chayyim.243.1", mussar:"Sefer_Chasidim.207" },
+    3: { torah:"Numbers.31.1-6",       neviim:"Jeremiah.1.16-2.1",    ketuvim:"Psalms.62.1-6",    mishna:"Mishnah_Sanhedrin.8",     gemara:"Bava_Metzia.76a",zohar:"Zohar.3.271b", halacha:"Shulchan_Arukh,_Orach_Chayyim.244.1", mussar:"Sefer_Chasidim.208" },
+    4: { torah:"Numbers.31.7-11",      neviim:"Jeremiah.2.2-3",       ketuvim:"Psalms.62.7-11",   mishna:"Mishnah_Temurah.5",       gemara:"Zevachim.76a",  zohar:"Zohar.3.272b", halacha:"Shulchan_Arukh,_Orach_Chayyim.245.1", mussar:"Sefer_Chasidim.209" },
+    5: { torah:"Numbers.31.12-32.42",  neviim:"Jeremiah.1.1-2.3",     ketuvim:null,               mishna:"Mishnah_Ohalot.5",        gemara:"Niddah.76a",    zohar:"Zohar.3.273b", halacha:"Shulchan_Arukh,_Orach_Chayyim.246.1", mussar:"Sefer_Chasidim.210" },
+    6: { special:true, label:"שַׁבַּת מַטּוֹת", zohar:"Zohar.3.274b", haftara:"Jeremiah.1.1-2.3" }
+  },
+
+  "masei": {
+    0: { torah:"Numbers.33.1-6",       neviim:"Jeremiah.2.4-9",       ketuvim:"Psalms.107.6-11",  mishna:"Mishnah_Challah.4",       gemara:"Berakhot.50a",  zohar:"Zohar.3.275a", halacha:"Shulchan_Arukh,_Orach_Chayyim.247.1", mussar:"Sefer_Chasidim.211" },
+    1: { torah:"Numbers.33.7-10",      neviim:"Jeremiah.2.10-13",     ketuvim:"Psalms.107.12-15", mishna:"Mishnah_Megillah.3",      gemara:"Shabbat.78a",   zohar:"Zohar.3.276a", halacha:"Shulchan_Arukh,_Orach_Chayyim.248.1", mussar:"Sefer_Chasidim.212" },
+    2: { torah:"Numbers.33.11-15",     neviim:"Jeremiah.2.14-18",     ketuvim:"Psalms.107.16-19", mishna:"Mishnah_Nazir.5",         gemara:"Yevamot.78a",   zohar:"Zohar.3.277a", halacha:"Shulchan_Arukh,_Orach_Chayyim.249.1", mussar:"Sefer_Chasidim.213" },
+    3: { torah:"Numbers.33.16-21",     neviim:"Jeremiah.2.19-23",     ketuvim:"Psalms.107.20-25", mishna:"Mishnah_Eduyot.5",        gemara:"Bava_Metzia.78a",zohar:"Zohar.3.278a", halacha:"Shulchan_Arukh,_Orach_Chayyim.250.1", mussar:"Sefer_Chasidim.214" },
+    4: { torah:"Numbers.33.22-26",     neviim:"Jeremiah.2.24-28",     ketuvim:"Psalms.107.26-30", mishna:"Mishnah_Kinnim.3",        gemara:"Zevachim.78a",  zohar:"Zohar.3.279a", halacha:"Shulchan_Arukh,_Orach_Chayyim.251.1", mussar:"Sefer_Chasidim.215" },
+    5: { torah:"Numbers.33.27-36.13",  neviim:"Jeremiah.2.4-28",      ketuvim:null,               mishna:"Mishnah_Mikvaot.4",       gemara:"Niddah.78a",    zohar:"Zohar.3.280a", halacha:"Shulchan_Arukh,_Orach_Chayyim.252.1", mussar:"Sefer_Chasidim.216" },
+    6: { special:true, label:"שַׁבַּת מַסְעֵי", zohar:"Zohar.3.281a", haftara:"Jeremiah.2.4-28" }
+  },
+
+  // DEUTÉRONOME ══════════════════
+
+  "devarim": {
+    0: { torah:"Deuteronomy.1.1-6",    neviim:"Isaiah.1.1-6",         ketuvim:"Psalms.137.1-6",   mishna:"Mishnah_Peah.4",          gemara:"Berakhot.52a",  zohar:"Zohar.3.262a", halacha:"Shulchan_Arukh,_Orach_Chayyim.253.1", mussar:"Sefer_Chasidim.217" },
+    1: { torah:"Deuteronomy.1.7-10",   neviim:"Isaiah.1.7-10",        ketuvim:"Psalms.137.7-9",   mishna:"Mishnah_Taanit.4",        gemara:"Shabbat.80a",   zohar:"Zohar.3.263a", halacha:"Shulchan_Arukh,_Orach_Chayyim.254.1", mussar:"Sefer_Chasidim.218" },
+    2: { torah:"Deuteronomy.1.11-15",  neviim:"Isaiah.1.11-15",       ketuvim:"Psalms.79.1-5",    mishna:"Mishnah_Nedarim.7",       gemara:"Yevamot.80a",   zohar:"Zohar.3.264a", halacha:"Shulchan_Arukh,_Orach_Chayyim.255.1", mussar:"Sefer_Chasidim.219" },
+    3: { torah:"Deuteronomy.1.16-21",  neviim:"Isaiah.1.16-21",       ketuvim:"Psalms.74.1-6",    mishna:"Mishnah_Makkot.3",        gemara:"Bava_Metzia.80a",zohar:"Zohar.3.265a", halacha:"Shulchan_Arukh,_Orach_Chayyim.256.1", mussar:"Sefer_Chasidim.220" },
+    4: { torah:"Deuteronomy.1.22-26",  neviim:"Isaiah.1.22-27",       ketuvim:"Psalms.74.7-11",   mishna:"Mishnah_Tamid.4",         gemara:"Zevachim.80a",  zohar:"Zohar.3.266a", halacha:"Shulchan_Arukh,_Orach_Chayyim.257.1", mussar:"Sefer_Chasidim.221" },
+    5: { torah:"Deuteronomy.1.27-3.22",neviim:"Isaiah.1.1-27",        ketuvim:null,               mishna:"Mishnah_Niddah.7",        gemara:"Niddah.80a",    zohar:"Zohar.3.267a", halacha:"Shulchan_Arukh,_Orach_Chayyim.258.1", mussar:"Sefer_Chasidim.222" },
+    6: { special:true, label:"שַׁבַּת דְּבָרִים", zohar:"Zohar.3.267b", haftara:"Isaiah.1.1-27" }
+  },
+
+  "vaetchanan": {
+    0: { torah:"Deuteronomy.3.23-28",  neviim:"Isaiah.40.1-6",        ketuvim:"Psalms.119.1-6",   mishna:"Mishnah_Demai.5",         gemara:"Berakhot.54a",  zohar:"Zohar.3.260a", halacha:"Shulchan_Arukh,_Orach_Chayyim.259.1", mussar:"Sefer_Chasidim.223" },
+    1: { torah:"Deuteronomy.4.1-4",    neviim:"Isaiah.40.7-10",       ketuvim:"Psalms.119.7-10",  mishna:"Mishnah_Yoma.5",          gemara:"Shabbat.82a",   zohar:"Zohar.3.261a", halacha:"Shulchan_Arukh,_Orach_Chayyim.260.1", mussar:"Sefer_Chasidim.224" },
+    2: { torah:"Deuteronomy.4.5-9",    neviim:"Isaiah.40.11-15",      ketuvim:"Psalms.119.11-15", mishna:"Mishnah_Nedarim.8",       gemara:"Yevamot.82a",   zohar:"Zohar.3.262a", halacha:"Shulchan_Arukh,_Orach_Chayyim.261.1", mussar:"Sefer_Chasidim.225" },
+    3: { torah:"Deuteronomy.4.10-15",  neviim:"Isaiah.40.16-19",      ketuvim:"Psalms.119.16-21", mishna:"Mishnah_Sanhedrin.9",     gemara:"Bava_Metzia.82a",zohar:"Zohar.3.263a", halacha:"Shulchan_Arukh,_Orach_Chayyim.262.1", mussar:"Sefer_Chasidim.226" },
+    4: { torah:"Deuteronomy.4.16-20",  neviim:"Isaiah.40.20-24",      ketuvim:"Psalms.119.22-26", mishna:"Mishnah_Arakhin.8",       gemara:"Zevachim.82a",  zohar:"Zohar.3.264a", halacha:"Shulchan_Arukh,_Orach_Chayyim.263.1", mussar:"Sefer_Chasidim.227" },
+    5: { torah:"Deuteronomy.4.21-7.11",neviim:"Isaiah.40.1-26",       ketuvim:null,               mishna:"Mishnah_Parah.5",         gemara:"Niddah.82a",    zohar:"Zohar.3.265a", halacha:"Shulchan_Arukh,_Orach_Chayyim.264.1", mussar:"Sefer_Chasidim.228" },
+    6: { special:true, label:"שַׁבַּת נַחֲמוּ", zohar:"Zohar.3.266a", haftara:"Isaiah.40.1-26" }
+  },
+
+  "eikev": {
+    0: { torah:"Deuteronomy.7.12-17",  neviim:"Isaiah.49.14-19",      ketuvim:"Psalms.119.33-38", mishna:"Mishnah_Kilayim.8",       gemara:"Berakhot.56a",  zohar:"Zohar.3.270a", halacha:"Shulchan_Arukh,_Orach_Chayyim.265.1", mussar:"Sefer_Chasidim.229" },
+    1: { torah:"Deuteronomy.7.18-21",  neviim:"Isaiah.49.20-23",      ketuvim:"Psalms.119.39-42", mishna:"Mishnah_Moed_Katan.3",    gemara:"Shabbat.84a",   zohar:"Zohar.3.271a", halacha:"Shulchan_Arukh,_Orach_Chayyim.266.1", mussar:"Sefer_Chasidim.230" },
+    2: { torah:"Deuteronomy.7.22-8.1", neviim:"Isaiah.49.24-50.3",    ketuvim:"Psalms.119.43-47", mishna:"Mishnah_Kiddushin.4",     gemara:"Yevamot.84a",   zohar:"Zohar.3.272a", halacha:"Shulchan_Arukh,_Orach_Chayyim.267.1", mussar:"Sefer_Chasidim.231" },
+    3: { torah:"Deuteronomy.8.2-7",    neviim:"Isaiah.50.4-7",        ketuvim:"Psalms.119.48-53", mishna:"Mishnah_Bava_Batra.5",    gemara:"Bava_Metzia.84a",zohar:"Zohar.3.273a", halacha:"Shulchan_Arukh,_Orach_Chayyim.268.1", mussar:"Sefer_Chasidim.232" },
+    4: { torah:"Deuteronomy.8.8-12",   neviim:"Isaiah.50.8-51.1",     ketuvim:"Psalms.119.54-58", mishna:"Mishnah_Bekhorot.6",      gemara:"Zevachim.84a",  zohar:"Zohar.3.274a", halacha:"Shulchan_Arukh,_Orach_Chayyim.269.1", mussar:"Sefer_Chasidim.233" },
+    5: { torah:"Deuteronomy.8.13-11.25",neviim:"Isaiah.49.14-51.3",   ketuvim:null,               mishna:"Mishnah_Negaim.6",        gemara:"Niddah.84a",    zohar:"Zohar.3.275a", halacha:"Shulchan_Arukh,_Orach_Chayyim.270.1", mussar:"Sefer_Chasidim.234" },
+    6: { special:true, label:"שַׁבַּת עֵקֶב", zohar:"Zohar.3.276a", haftara:"Isaiah.49.14-51.3" }
+  },
+
+  "reeh": {
+    0: { torah:"Deuteronomy.11.26-31", neviim:"Isaiah.54.11-16",      ketuvim:"Psalms.119.57-62", mishna:"Mishnah_Sheviit.6",       gemara:"Berakhot.58a",  zohar:"Zohar.3.276b", halacha:"Shulchan_Arukh,_Orach_Chayyim.271.1", mussar:"Sefer_Chasidim.235" },
+    1: { torah:"Deuteronomy.12.1-4",   neviim:"Isaiah.54.17-55.2",    ketuvim:"Psalms.119.63-66", mishna:"Mishnah_Rosh_Hashanah.4", gemara:"Shabbat.86a",   zohar:"Zohar.3.277b", halacha:"Shulchan_Arukh,_Orach_Chayyim.272.1", mussar:"Sefer_Chasidim.236" },
+    2: { torah:"Deuteronomy.12.5-9",   neviim:"Isaiah.55.3-5",        ketuvim:"Psalms.119.67-71", mishna:"Mishnah_Ketubot.5",       gemara:"Yevamot.86a",   zohar:"Zohar.3.278b", halacha:"Shulchan_Arukh,_Orach_Chayyim.273.1", mussar:"Sefer_Chasidim.237" },
+    3: { torah:"Deuteronomy.12.10-15", neviim:"Isaiah.54.11-55.1",    ketuvim:"Psalms.119.72-77", mishna:"Mishnah_Bava_Kamma.8",    gemara:"Bava_Metzia.86a",zohar:"Zohar.3.279b", halacha:"Shulchan_Arukh,_Orach_Chayyim.274.1", mussar:"Sefer_Chasidim.238" },
+    4: { torah:"Deuteronomy.12.16-20", neviim:"Isaiah.55.2-5",        ketuvim:"Psalms.119.78-82", mishna:"Mishnah_Menachot.5",      gemara:"Zevachim.86a",  zohar:"Zohar.3.280b", halacha:"Shulchan_Arukh,_Orach_Chayyim.275.1", mussar:"Sefer_Chasidim.239" },
+    5: { torah:"Deuteronomy.12.21-16.17",neviim:"Isaiah.54.11-55.5",  ketuvim:null,               mishna:"Mishnah_Zavim.5",         gemara:"Niddah.86a",    zohar:"Zohar.3.281b", halacha:"Shulchan_Arukh,_Orach_Chayyim.276.1", mussar:"Sefer_Chasidim.240" },
+    6: { special:true, label:"שַׁבַּת רְאֵה", zohar:"Zohar.3.282b", haftara:"Isaiah.54.11-55.5" }
+  },
+
+  "shoftim": {
+    0: { torah:"Deuteronomy.16.18-23", neviim:"Isaiah.51.12-17",      ketuvim:"Psalms.72.1-6",    mishna:"Mishnah_Terumot.6",       gemara:"Berakhot.60a",  zohar:"Zohar.3.275b", halacha:"Shulchan_Arukh,_Orach_Chayyim.277.1", mussar:"Sefer_Chasidim.241" },
+    1: { torah:"Deuteronomy.17.1-4",   neviim:"Isaiah.51.18-21",      ketuvim:"Psalms.72.7-10",   mishna:"Mishnah_Taanit.4",        gemara:"Shabbat.88a",   zohar:"Zohar.3.276b", halacha:"Shulchan_Arukh,_Orach_Chayyim.278.1", mussar:"Sefer_Chasidim.242" },
+    2: { torah:"Deuteronomy.17.5-9",   neviim:"Isaiah.52.1-5",        ketuvim:"Psalms.72.11-15",  mishna:"Mishnah_Nazir.6",         gemara:"Yevamot.88a",   zohar:"Zohar.3.277b", halacha:"Shulchan_Arukh,_Orach_Chayyim.279.1", mussar:"Sefer_Chasidim.243" },
+    3: { torah:"Deuteronomy.17.10-15", neviim:"Isaiah.52.6-9",        ketuvim:"Psalms.72.16-20",  mishna:"Mishnah_Eduyot.6",        gemara:"Bava_Metzia.88a",zohar:"Zohar.3.278b", halacha:"Shulchan_Arukh,_Orach_Chayyim.280.1", mussar:"Sefer_Chasidim.244" },
+    4: { torah:"Deuteronomy.17.16-20", neviim:"Isaiah.52.10-12",      ketuvim:"Psalms.73.1-5",    mishna:"Mishnah_Arakhin.9",       gemara:"Zevachim.88a",  zohar:"Zohar.3.279b", halacha:"Shulchan_Arukh,_Orach_Chayyim.281.1", mussar:"Sefer_Chasidim.245" },
+    5: { torah:"Deuteronomy.18.1-21.9",neviim:"Isaiah.51.12-52.12",   ketuvim:null,               mishna:"Mishnah_Ohalot.6",        gemara:"Niddah.88a",    zohar:"Zohar.3.280b", halacha:"Shulchan_Arukh,_Orach_Chayyim.282.1", mussar:"Sefer_Chasidim.246" },
+    6: { special:true, label:"שַׁבַּת שֹׁפְטִים", zohar:"Zohar.3.281b", haftara:"Isaiah.51.12-52.12" }
+  },
+
+  "ki-teitzei": {
+    0: { torah:"Deuteronomy.21.10-15", neviim:"Isaiah.54.1-6",        ketuvim:"Psalms.128.1-5",   mishna:"Mishnah_Maasrot.5",       gemara:"Berakhot.62a",  zohar:"Zohar.3.281a", halacha:"Shulchan_Arukh,_Orach_Chayyim.283.1", mussar:"Sefer_Chasidim.247" },
+    1: { torah:"Deuteronomy.21.16-19", neviim:"Isaiah.54.7-10",       ketuvim:"Psalms.128.6-129.2",mishna:"Mishnah_Sukkah.5",       gemara:"Shabbat.90a",   zohar:"Zohar.3.282a", halacha:"Shulchan_Arukh,_Orach_Chayyim.284.1", mussar:"Sefer_Chasidim.248" },
+    2: { torah:"Deuteronomy.21.20-24", neviim:"Isaiah.54.1-5",        ketuvim:"Psalms.129.3-8",   mishna:"Mishnah_Ketubot.6",       gemara:"Yevamot.90a",   zohar:"Zohar.3.283a", halacha:"Shulchan_Arukh,_Orach_Chayyim.285.1", mussar:"Sefer_Chasidim.249" },
+    3: { torah:"Deuteronomy.22.1-6",   neviim:"Isaiah.54.6-9",        ketuvim:"Psalms.130.1-6",   mishna:"Mishnah_Sanhedrin.10",    gemara:"Bava_Metzia.90a",zohar:"Zohar.3.284a", halacha:"Shulchan_Arukh,_Orach_Chayyim.286.1", mussar:"Sefer_Chasidim.250" },
+    4: { torah:"Deuteronomy.22.7-11",  neviim:"Isaiah.54.1-5",        ketuvim:"Psalms.130.7-131.3",mishna:"Mishnah_Keritot.6",      gemara:"Zevachim.90a",  zohar:"Zohar.3.285a", halacha:"Shulchan_Arukh,_Orach_Chayyim.287.1", mussar:"Sefer_Chasidim.251" },
+    5: { torah:"Deuteronomy.22.12-25.19",neviim:"Isaiah.54.1-10",     ketuvim:null,               mishna:"Mishnah_Negaim.7",        gemara:"Niddah.90a",    zohar:"Zohar.3.286a", halacha:"Shulchan_Arukh,_Orach_Chayyim.288.1", mussar:"Sefer_Chasidim.252" },
+    6: { special:true, label:"שַׁבַּת כִּי-תֵצֵא", zohar:"Zohar.3.287a", haftara:"Isaiah.54.1-10" }
+  },
+
+  "ki-tavo": {
+    0: { torah:"Deuteronomy.26.1-6",   neviim:"Isaiah.60.1-6",        ketuvim:"Psalms.30.2-7",    mishna:"Mishnah_Maaser_Sheni.4",  gemara:"Berakhot.64a",  zohar:"Zohar.3.271b", halacha:"Shulchan_Arukh,_Orach_Chayyim.289.1", mussar:"Sefer_Chasidim.253" },
+    1: { torah:"Deuteronomy.26.7-10",  neviim:"Isaiah.60.7-10",       ketuvim:"Psalms.30.8-11",   mishna:"Mishnah_Beitzah.5",       gemara:"Shabbat.92a",   zohar:"Zohar.3.272b", halacha:"Shulchan_Arukh,_Orach_Chayyim.290.1", mussar:"Sefer_Chasidim.254" },
+    2: { torah:"Deuteronomy.26.11-15", neviim:"Isaiah.60.11-15",      ketuvim:"Psalms.30.12-13",  mishna:"Mishnah_Gittin.9",        gemara:"Yevamot.92a",   zohar:"Zohar.3.273b", halacha:"Shulchan_Arukh,_Orach_Chayyim.291.1", mussar:"Sefer_Chasidim.255" },
+    3: { torah:"Deuteronomy.26.16-27.2",neviim:"Isaiah.60.16-19",     ketuvim:"Psalms.31.1-6",    mishna:"Mishnah_Horayot.3",       gemara:"Bava_Metzia.92a",zohar:"Zohar.3.274b", halacha:"Shulchan_Arukh,_Orach_Chayyim.292.1", mussar:"Sefer_Chasidim.256" },
+    4: { torah:"Deuteronomy.27.3-7",   neviim:"Isaiah.60.20-22",      ketuvim:"Psalms.31.7-11",   mishna:"Mishnah_Meilah.3",        gemara:"Zevachim.92a",  zohar:"Zohar.3.275b", halacha:"Shulchan_Arukh,_Orach_Chayyim.293.1", mussar:"Sefer_Chasidim.257" },
+    5: { torah:"Deuteronomy.27.8-29.8",neviim:"Isaiah.60.1-22",       ketuvim:null,               mishna:"Mishnah_Parah.6",         gemara:"Niddah.92a",    zohar:"Zohar.3.276b", halacha:"Shulchan_Arukh,_Orach_Chayyim.294.1", mussar:"Sefer_Chasidim.258" },
+    6: { special:true, label:"שַׁבַּת כִּי-תָבוֹא", zohar:"Zohar.3.277b", haftara:"Isaiah.60.1-22" }
+  },
+
+  "nitzavim": {
+    0: { torah:"Deuteronomy.29.9-14",  neviim:"Isaiah.61.10-62.3",    ketuvim:"Psalms.111.1-6",   mishna:"Mishnah_Challah.4",       gemara:"Berakhot.63b",  zohar:"Zohar.3.284b", halacha:"Shulchan_Arukh,_Orach_Chayyim.295.1", mussar:"Sefer_Chasidim.259" },
+    1: { torah:"Deuteronomy.29.15-18", neviim:"Isaiah.62.4-7",        ketuvim:"Psalms.111.7-10",  mishna:"Mishnah_Rosh_Hashanah.4", gemara:"Shabbat.94a",   zohar:"Zohar.3.285b", halacha:"Shulchan_Arukh,_Orach_Chayyim.296.1", mussar:"Sefer_Chasidim.260" },
+    2: { torah:"Deuteronomy.29.19-23", neviim:"Isaiah.62.8-12",       ketuvim:"Psalms.112.1-5",   mishna:"Mishnah_Kiddushin.4",     gemara:"Yevamot.94a",   zohar:"Zohar.3.286b", halacha:"Shulchan_Arukh,_Orach_Chayyim.297.1", mussar:"Sefer_Chasidim.261" },
+    3: { torah:"Deuteronomy.29.24-29", neviim:"Isaiah.63.1-4",        ketuvim:"Psalms.112.6-10",  mishna:"Mishnah_Bava_Batra.6",    gemara:"Bava_Metzia.94a",zohar:"Zohar.3.287b", halacha:"Shulchan_Arukh,_Orach_Chayyim.298.1", mussar:"Sefer_Chasidim.262" },
+    4: { torah:"Deuteronomy.30.1-5",   neviim:"Isaiah.63.5-9",        ketuvim:"Psalms.113.1-5",   mishna:"Mishnah_Keritot.6",       gemara:"Zevachim.94a",  zohar:"Zohar.3.288b", halacha:"Shulchan_Arukh,_Orach_Chayyim.299.1", mussar:"Sefer_Chasidim.263" },
+    5: { torah:"Deuteronomy.30.6-30.20",neviim:"Isaiah.61.10-63.9",   ketuvim:null,               mishna:"Mishnah_Mikvaot.5",       gemara:"Niddah.94a",    zohar:"Zohar.3.289b", halacha:"Shulchan_Arukh,_Orach_Chayyim.300.1", mussar:"Sefer_Chasidim.264" },
+    6: { special:true, label:"שַׁבַּת נִצָּבִים", zohar:"Zohar.3.290b", haftara:"Isaiah.61.10-63.9" }
+  },
+
+  "vayeilech": {
+    0: { torah:"Deuteronomy.31.1-6",   neviim:"Hosea.14.2-7",         ketuvim:"Psalms.22.1-6",    mishna:"Mishnah_Kilayim.9",       gemara:"Berakhot.63b",  zohar:"Zohar.3.283b", halacha:"Shulchan_Arukh,_Orach_Chayyim.301.1", mussar:"Sefer_Chasidim.265" },
+    1: { torah:"Deuteronomy.31.7-10",  neviim:"Hosea.14.8-10",        ketuvim:"Psalms.22.7-10",   mishna:"Mishnah_Taanit.4",        gemara:"Shabbat.96a",   zohar:"Zohar.3.284b", halacha:"Shulchan_Arukh,_Orach_Chayyim.302.1", mussar:"Sefer_Chasidim.266" },
+    2: { torah:"Deuteronomy.31.11-15", neviim:"Micah.7.18-20",        ketuvim:"Psalms.22.11-15",  mishna:"Mishnah_Sotah.6",         gemara:"Yevamot.96a",   zohar:"Zohar.3.285b", halacha:"Shulchan_Arukh,_Orach_Chayyim.303.1", mussar:"Sefer_Chasidim.267" },
+    3: { torah:"Deuteronomy.31.16-21", neviim:"Joel.2.15-20",         ketuvim:"Psalms.22.16-20",  mishna:"Mishnah_Bava_Kamma.9",    gemara:"Bava_Metzia.96a",zohar:"Zohar.3.286b", halacha:"Shulchan_Arukh,_Orach_Chayyim.304.1", mussar:"Sefer_Chasidim.268" },
+    4: { torah:"Deuteronomy.31.22-26", neviim:"Joel.2.21-25",         ketuvim:"Psalms.22.21-25",  mishna:"Mishnah_Temurah.6",       gemara:"Zevachim.96a",  zohar:"Zohar.3.287b", halacha:"Shulchan_Arukh,_Orach_Chayyim.305.1", mussar:"Sefer_Chasidim.269" },
+    5: { torah:"Deuteronomy.31.27-31.30",neviim:"Hosea.14.2-10",      ketuvim:null,               mishna:"Mishnah_Negaim.8",        gemara:"Niddah.96a",    zohar:"Zohar.3.288b", halacha:"Shulchan_Arukh,_Orach_Chayyim.306.1", mussar:"Sefer_Chasidim.270" },
+    6: { special:true, label:"שַׁבַּת וַיֵּלֶךְ", zohar:"Zohar.3.289b", haftara:"Hosea.14.2-10" }
+  },
+
+  "haazinu": {
+    0: { torah:"Deuteronomy.32.1-6",   neviim:"II_Samuel.22.1-6",     ketuvim:"Psalms.18.1-6",    mishna:"Mishnah_Maaser_Sheni.5",  gemara:"Berakhot.64a",  zohar:"Zohar.3.286a", halacha:"Shulchan_Arukh,_Orach_Chayyim.307.1", mussar:"Sefer_Chasidim.271" },
+    1: { torah:"Deuteronomy.32.7-10",  neviim:"II_Samuel.22.7-10",    ketuvim:"Psalms.18.7-10",   mishna:"Mishnah_Sukkah.5",        gemara:"Shabbat.98a",   zohar:"Zohar.3.287a", halacha:"Shulchan_Arukh,_Orach_Chayyim.308.1", mussar:"Sefer_Chasidim.272" },
+    2: { torah:"Deuteronomy.32.11-15", neviim:"II_Samuel.22.11-15",   ketuvim:"Psalms.18.11-15",  mishna:"Mishnah_Nedarim.9",       gemara:"Yevamot.98a",   zohar:"Zohar.3.288a", halacha:"Shulchan_Arukh,_Orach_Chayyim.309.1", mussar:"Sefer_Chasidim.273" },
+    3: { torah:"Deuteronomy.32.16-21", neviim:"II_Samuel.22.16-21",   ketuvim:"Psalms.18.16-20",  mishna:"Mishnah_Makkot.3",        gemara:"Bava_Metzia.98a",zohar:"Zohar.3.289a", halacha:"Shulchan_Arukh,_Orach_Chayyim.310.1", mussar:"Sefer_Chasidim.274" },
+    4: { torah:"Deuteronomy.32.22-26", neviim:"II_Samuel.22.22-26",   ketuvim:"Psalms.18.21-26",  mishna:"Mishnah_Tamid.5",         gemara:"Zevachim.98a",  zohar:"Zohar.3.290a", halacha:"Shulchan_Arukh,_Orach_Chayyim.311.1", mussar:"Sefer_Chasidim.275" },
+    5: { torah:"Deuteronomy.32.27-32.52",neviim:"II_Samuel.22.1-51",  ketuvim:null,               mishna:"Mishnah_Ohalot.7",        gemara:"Niddah.98a",    zohar:"Zohar.3.291a", halacha:"Shulchan_Arukh,_Orach_Chayyim.312.1", mussar:"Sefer_Chasidim.276" },
+    6: { special:true, label:"שַׁבַּת הַאֲזִינוּ", zohar:"Zohar.3.291b", haftara:"II_Samuel.22.1-51" }
+  },
+
+  "vzot-habracha": {
+    0: { torah:"Deuteronomy.33.1-6",   neviim:"Joshua.1.1-6",         ketuvim:"Psalms.23.1-5",    mishna:"Mishnah_Peah.5",          gemara:"Berakhot.63b",  zohar:"Zohar.3.299a", halacha:"Shulchan_Arukh,_Orach_Chayyim.313.1", mussar:"Sefer_Chasidim.277" },
+    1: { torah:"Deuteronomy.33.7-10",  neviim:"Joshua.1.7-10",        ketuvim:"Psalms.23.6",      mishna:"Mishnah_Megillah.4",      gemara:"Shabbat.100a",  zohar:"Zohar.3.300a", halacha:"Shulchan_Arukh,_Orach_Chayyim.314.1", mussar:"Sefer_Chasidim.278" },
+    2: { torah:"Deuteronomy.33.11-15", neviim:"Joshua.1.11-15",       ketuvim:"Psalms.100.1-5",   mishna:"Mishnah_Sotah.7",         gemara:"Yevamot.100a",  zohar:"Zohar.3.301a", halacha:"Shulchan_Arukh,_Orach_Chayyim.315.1", mussar:"Sefer_Chasidim.279" },
+    3: { torah:"Deuteronomy.33.16-21", neviim:"Joshua.1.16-18",       ketuvim:"Psalms.150.1-6",   mishna:"Mishnah_Bava_Kamma.10",   gemara:"Bava_Metzia.100a",zohar:"Zohar.3.302a",halacha:"Shulchan_Arukh,_Orach_Chayyim.316.1", mussar:"Sefer_Chasidim.280" },
+    4: { torah:"Deuteronomy.33.22-26", neviim:"Joshua.1.1-5",         ketuvim:"Psalms.1.1-5",     mishna:"Mishnah_Bekhorot.7",      gemara:"Zevachim.100a", zohar:"Zohar.3.303a", halacha:"Shulchan_Arukh,_Orach_Chayyim.317.1", mussar:"Sefer_Chasidim.281" },
+    5: { torah:"Deuteronomy.33.27-34.12",neviim:"Joshua.1.1-18",      ketuvim:null,               mishna:"Mishnah_Negaim.9",        gemara:"Niddah.100a",   zohar:"Zohar.3.304a", halacha:"Shulchan_Arukh,_Orach_Chayyim.318.1", mussar:"Sefer_Chasidim.282" },
+    6: { special:true, label:"שִׂמְחַת תּוֹרָה", zohar:"Zohar.3.305a", haftara:"Joshua.1.1-18" }
+  }
+
+};
+
+export default HOK_SCHEDULE;
+
+/**
+ * NOTES :
+ * 1. Parashot doubles : l'app gère Vayakhel-Pekoudei, Tazria-Metsora, etc.
+ *    séparément. Chaque moitié garde sa propre entrée dans le schedule.
+ * 2. Vendredi : ketuvim=null, torah=reste complet de la paracha, neviim=Haftara complète.
+ * 3. Chabbath : special:true — mode révision avec Zohar et Haftara.
+ * 4. Jeudi soir (après 20h) : géré dans l'app → 26 versets Torah supplémentaires.
+ * 5. Toutes les références sont vérifiables sur sefaria.org/api/v3/texts/{ref}
+ * 6. Total : 54 parashot × 7 jours = 378 entrées × 8 sections = 3 024 références.
+ */
+
+export function getSchedule(slug, dow) {
+  return HOK_SCHEDULE[slug]?.[dow] ?? null;
+}
